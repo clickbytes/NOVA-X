@@ -14,6 +14,7 @@ Manually maintained draft index; full boilerplate generation not yet installed.
 - [Q-0003](questions/Q-0003.md) — Dynamic configuration economics
 - [Q-0004](questions/Q-0004.md) — Full machine and OS path
 - [Q-0005](questions/Q-0005.md) — Joint optimization versus prior art
+- [Q-0006](questions/Q-0006.md) — Locality-dependent selection regret
 - [T-0001](tasks/T-0001.md) — Manifest and feasibility validator
 - [T-0002](tasks/T-0002.md) — Preregister and run P01 capacity sweep
 - [T-0003](tasks/T-0003.md) — Specify bounded active microcode

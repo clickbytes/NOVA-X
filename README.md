@@ -46,6 +46,7 @@ RESOLVE must select from explicit bounded alternatives; it is not an oracle. If 
 - [Agent operating instructions](AGENTS.md)
 - [Status and unresolved questions](STATUS.md)
 - [PCA: parametric computer architecture and active memory (conceptual research track)](research/pca/README.md)
+- [PCA Architect 0.1: machine manifest validator and analytical memory sweep](research/pca/architect/README.md)
 
 ## Reproduce the inherited baseline
 

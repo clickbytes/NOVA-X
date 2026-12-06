@@ -1,0 +1,31 @@
+test_bernoulli_matches_subset_enumeration (architect.tests.test_model.Activity.test_bernoulli_matches_subset_enumeration) ... ok
+test_contiguous_matches_offset_enumeration (architect.tests.test_model.Activity.test_contiguous_matches_offset_enumeration) ... ok
+test_ipow_matches_exact_power (architect.tests.test_model.Activity.test_ipow_matches_exact_power) ... ok
+test_zero_and_full_activity (architect.tests.test_model.Activity.test_zero_and_full_activity) ... ok
+test_bank_local_placement_matches_byte_level_oracle (architect.tests.test_model.Allocation.test_bank_local_placement_matches_byte_level_oracle) ... ok
+test_payload_fit_matches_oracle (architect.tests.test_model.Allocation.test_payload_fit_matches_oracle) ... ok
+test_bernoulli_ratios (architect.tests.test_model.HandValues.test_bernoulli_ratios) ... ok
+test_references (architect.tests.test_model.HandValues.test_references) ... ok
+test_second_run_is_identical (architect.tests.test_sweep.Determinism.test_second_run_is_identical) ... ok
+test_fast_front_equals_brute_force (architect.tests.test_sweep.Fronts.test_fast_front_equals_brute_force) ... ok
+test_granularity_fronts_equal_brute_force (architect.tests.test_sweep.Fronts.test_granularity_fronts_equal_brute_force) ... ok
+test_counts_and_budget (architect.tests.test_sweep.Grid.test_counts_and_budget) ... ok
+test_grid_is_the_frozen_input (architect.tests.test_sweep.Grid.test_grid_is_the_frozen_input) ... ok
+test_internal_checks_and_hand_values (architect.tests.test_sweep.Grid.test_internal_checks_and_hand_values) ... ok
+test_every_row_matches_independent_recomputation (architect.tests.test_sweep.OracleRows.test_every_row_matches_independent_recomputation) ... ok
+test_rejections_are_exactly_the_bank_overflows (architect.tests.test_sweep.OracleRows.test_rejections_are_exactly_the_bank_overflows) ... ok
+test_selected_candidates_are_feasible_and_unbeaten (architect.tests.test_sweep.Selection.test_selected_candidates_are_feasible_and_unbeaten) ... ok
+test_base_is_valid (architect.tests.test_validator.Controls.test_base_is_valid) ... ok
+test_legacy_draft_profile_is_rejected (architect.tests.test_validator.Controls.test_legacy_draft_profile_is_rejected) ... ok
+test_literal_plan_translation_is_rejected (architect.tests.test_validator.Controls.test_literal_plan_translation_is_rejected) ... ok
+test_negative_controls (architect.tests.test_validator.Controls.test_negative_controls) ... ok
+test_positive_profiles (architect.tests.test_validator.Controls.test_positive_profiles) ... ok
+test_request_sequence_and_costs (architect.tests.test_validator.Controls.test_request_sequence_and_costs) ... ok
+test_validation_is_pure (architect.tests.test_validator.Controls.test_validation_is_pure) ... ok
+test_every_parameter_is_fully_specified (architect.tests.test_validator.Registry.test_every_parameter_is_fully_specified) ... ok
+test_paths_are_unique (architect.tests.test_validator.Registry.test_paths_are_unique) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 16.779s
+
+OK
