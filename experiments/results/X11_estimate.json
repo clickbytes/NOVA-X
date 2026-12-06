@@ -1,0 +1,136 @@
+{
+ "protocol": "X11",
+ "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+ "supply_v": 1.8,
+ "targets_ps": [
+  4000,
+  10000
+ ],
+ "targets_gave_identical_results": true,
+ "designs": {
+  "rel_core": {
+   "T4000": {
+    "cells": 5418,
+    "flip_flops": 1451,
+    "area_um2": 68564.5,
+    "comb_delay_ps": 12880.93,
+    "freq_upper_bound_mhz": 77.6,
+    "input_cap_ff": 36848.9,
+    "energy_per_cycle_pj": {
+     "0.05": 5.97,
+     "0.1": 11.939,
+     "0.2": 23.878
+    }
+   },
+   "T10000": {
+    "cells": 5418,
+    "flip_flops": 1451,
+    "area_um2": 68564.5,
+    "comb_delay_ps": 12880.93,
+    "freq_upper_bound_mhz": 77.6,
+    "input_cap_ff": 36848.9,
+    "energy_per_cycle_pj": {
+     "0.05": 5.97,
+     "0.1": 11.939,
+     "0.2": 23.878
+    }
+   }
+  },
+  "gre": {
+   "T4000": {
+    "cells": 4314,
+    "flip_flops": 199,
+    "area_um2": 29699.7,
+    "comb_delay_ps": 9887.42,
+    "freq_upper_bound_mhz": 101.1,
+    "input_cap_ff": 27773.2,
+    "energy_per_cycle_pj": {
+     "0.05": 4.499,
+     "0.1": 8.999,
+     "0.2": 17.997
+    }
+   },
+   "T10000": {
+    "cells": 4314,
+    "flip_flops": 199,
+    "area_um2": 29699.7,
+    "comb_delay_ps": 9887.42,
+    "freq_upper_bound_mhz": 101.1,
+    "input_cap_ff": 27773.2,
+    "energy_per_cycle_pj": {
+     "0.05": 4.499,
+     "0.1": 8.999,
+     "0.2": 17.997
+    }
+   }
+  },
+  "pico_fast": {
+   "T4000": {
+    "cells": 11667,
+    "flip_flops": 1630,
+    "area_um2": 116436.7,
+    "comb_delay_ps": 14392.84,
+    "freq_upper_bound_mhz": 69.5,
+    "input_cap_ff": 80167.8,
+    "energy_per_cycle_pj": {
+     "0.05": 12.987,
+     "0.1": 25.974,
+     "0.2": 51.949
+    }
+   },
+   "T10000": {
+    "cells": 11667,
+    "flip_flops": 1630,
+    "area_um2": 116436.7,
+    "comb_delay_ps": 14392.84,
+    "freq_upper_bound_mhz": 69.5,
+    "input_cap_ff": 80167.8,
+    "energy_per_cycle_pj": {
+     "0.05": 12.987,
+     "0.1": 25.974,
+     "0.2": 51.949
+    }
+   }
+  },
+  "pico_small": {
+   "T4000": {
+    "cells": 6299,
+    "flip_flops": 1759,
+    "area_um2": 84634.9,
+    "comb_delay_ps": 10725.78,
+    "freq_upper_bound_mhz": 93.2,
+    "input_cap_ff": 44182.2,
+    "energy_per_cycle_pj": {
+     "0.05": 7.158,
+     "0.1": 14.315,
+     "0.2": 28.63
+    }
+   },
+   "T10000": {
+    "cells": 6299,
+    "flip_flops": 1759,
+    "area_um2": 84634.9,
+    "comb_delay_ps": 10725.78,
+    "freq_upper_bound_mhz": 93.2,
+    "input_cap_ff": 44182.2,
+    "energy_per_cycle_pj": {
+     "0.05": 7.158,
+     "0.1": 14.315,
+     "0.2": 28.63
+    }
+   }
+  }
+ },
+ "energy_ratio_equal_alpha_input_cap_only": {
+  "shared_bus: pico_fast over gre": 24.1,
+  "shared_bus: pico_small over gre": 20.25,
+  "zero_wait_instruction_port: pico_fast over gre": 19.52,
+  "zero_wait_instruction_port: pico_small over gre": 18.0
+ },
+ "predictions": {
+  "P1_area_gre_lt_small_lt_fast": true,
+  "P2_core_delay_lt_engine": false,
+  "P3_energy_ratio_fast_over_engine_gt_1": true
+ },
+ "note": "Pre-layout estimate: no wires, clock tree, placement or signoff STA; delay excludes clk-to-Q and setup; energy is accounting at assumed switching factor, not a measurement."
+}

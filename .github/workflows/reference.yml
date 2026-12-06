@@ -94,6 +94,14 @@ jobs:
           make -C rtl x09-synth
           for f in gre pico_fast pico_small; do echo "== $f"; cat rtl/build/synth_$f.txt; done | tee x09-synth-stat.txt
         shell: bash
+      - name: sky130hd liberty from pinned OpenROAD-flow-scripts commit
+        run: |
+          curl -fsSL -o sky130hd_tt.lib https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/e11f4f16fdaebaffdf01d8214e57a2c7043f4f8b/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+          sha256sum sky130hd_tt.lib | tee x11-liberty.sha256
+      - run: cd rtl && bash x11_flow.sh ../sky130hd_tt.lib build/x11
+        shell: bash
+      - run: python3 experiments/x11_estimate.py sky130hd_tt.lib rtl/build/x11 experiments/results/X09_bench.json experiments/results/X10_harvard.json | tee x11-result.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-rtl-evidence
@@ -104,6 +112,8 @@ jobs:
             x09-bench.json
             x09-mutants.txt
             x10-harvard.json
+            x11-result.json
+            x11-liberty.sha256
             x09-synth-stat.txt
             oss-cad-suite.sha256
             rtl/rel_core_prove/status*
