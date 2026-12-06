@@ -25,7 +25,7 @@ Acceptance: **pass** (correctness and procedure; no regret threshold is an accep
 
 Heat: RESOLVE chose B2 in 64 and REFINE in 64 instances, matched the measured best in 101 of 128, and its geometric-mean regret was 1.008 without events and 1.089 with the adversarial event (whose replay the model does not predict); all five worst cases are that event type, where it chose REFINE while B1 was faster. The calibrated linear model (fitted on training only) had a median relative error of 0.141 without events and 0.174 with them. Selection itself cost 0.2 ms per decision in the stream scenario.
 
-Graph: the probe selector picked the best candidate in 7 of 8 held-out cases (the one miss, random n = 128, had candidates within 2%), but building and probing all three candidates is itself the dominant cost for short streams (regret 3.1-5.8 at U = 32), and the training-time best fixed choice (affected) was within 3.4% of the oracle everywhere. **For this graph catalog RESOLVE is not supported**: a fixed choice is better.
+Graph: the probe selector picked the measured-best candidate in 6 of 8 held-out cases (both misses, cycle n = 128 at U = 32 and random n = 128, had candidates within 0.3% of the best), but building and probing all three candidates is itself the dominant cost for short streams (regret 3.1-5.8 at U = 32), and the training-time best fixed choice (affected) was within 3.4% of the oracle everywhere. **For this graph catalog RESOLVE is not supported**: a fixed choice is better.
 
 Invalidation scenario (CI): RESOLVE 51.4 ms, static B2 with fallback 74.0 ms, static REFINE 85.2 ms, static B1 131.0 ms, switch-aware schedule 51.7 ms; RESOLVE / schedule = 0.994.
 
