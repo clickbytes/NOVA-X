@@ -1,16 +1,15 @@
-# Status — bootstrap
+# Status — X02
+
+Fixed roadmap: implementation gates X00–X02 completed (3/12 = 25%); acceptance validation gates X00–X02 passed (3/12 = 25%). Validation means the declared gate acceptance tests, not external independent replication. X02 validates a finite correctness claim and records a negative performance result.
 
 | Component | State |
 |---|---|
-| Native REL C / ASM | Imported reference implementation; inherited evidence only |
-| Research architecture / URF / REL-O | Draft proposals |
-| Analytical cost model | Imported; no empirical calibration |
-| Observable quotient | Not implemented |
-| URF executable engine | Not implemented |
-| RESOLVE / dynamic refinement | Not implemented |
+| Import | 17/17 blob hashes matched; clean checkout verified |
+| Native REL C / ASM | Reproduced inherited campaign in NOVA-X CI twice; 20000 programs, 300874 comparisons, 0 divergence |
+| Analytical cost model | Four tests passed; not calibrated |
+| REL-QUOTIENT | Finite deterministic prototype; exhaustive bounded test passed; slower than direct interpreter in cost control |
+| URF, DELTA, REFINE, RESOLVE | Not implemented |
 | RTL / synthesis / ASIC | Not implemented |
-| Independent performance validation | Not performed |
+| Independent performance superiority | Not demonstrated |
 
-Unresolved: baseline reproduction; exact semantics and finite oracle; literature screening and novelty audit; baseline selection and frozen workloads; quantifying analysis overhead; proof/monitor cost; numerical precision; hardware feasibility; integration boundaries. Upstream questions Q-0009, Q-0010, Q-0012, T-0002 are not closed by this import and remain NOVA's responsibility.
-
-Next experiment X01: reproduce the baseline in a clean Linux x86-64 clone, followed by X02 exact finite observable reduction. No new release or benchmark claimed. Full research-boilerplate integration is a separate infrastructure task; these bootstrap documents are not generated records and no upstream record IDs are reused.
+Evidence: [baseline](experiments/X00_X01_EVIDENCE.md), [X02 report](experiments/X02_REPORT.md), [raw output](experiments/results/X02.json). Next X03 exact rational center-of-mass reduction. Unresolved upstream questions remain NOVA's responsibility. Literature/novelty audit, strong cross-domain baselines and full research-boilerplate integration remain open. No release or hardware claim.

@@ -9,6 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: |
+          uname -a
+          cc --version
+          python3 --version
+          git rev-parse HEAD
+          git ls-tree -r HEAD native
       - run: make -C native check
       - run: make -C native sanitize
+      - run: sha256sum native/build/*.json
       - run: python3 research/rel-processor/cost_model.py --test
+      - run: python3 experiments/x02_quotient.py | tee x02-result.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x02-evidence
+          path: |
+            x02-result.json
+            native/build/*.json

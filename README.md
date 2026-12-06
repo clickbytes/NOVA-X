@@ -57,10 +57,10 @@ python3 research/rel-processor/cost_model.py --test
 python3 research/rel-processor/cost_model.py
 ```
 
-The upstream report records 20,000 generated programs and 300,874 state comparisons without divergence between C and Assembly. These are inherited, bounded results, not independently reproduced in NOVA-X. The cost model is analytical, not measured hardware performance.
+The upstream report records 20,000 generated programs and 300,874 state comparisons without divergence between C and Assembly. These bounded results were reproduced in NOVA-X CI using the inherited suite; this is not an independently designed replication. The cost model is analytical, not measured hardware performance.
 
 ## Current status
 
-Research bootstrap. REL-O, URF executable implementation, RTL and measured performance validation: 0%. No new physical or hardware performance claims. First milestone: independently reproduce ASM-002 and implement observable partition refinement with a brute-force oracle.
+X00–X02 accepted: 3/12 roadmap gates (25%). The finite REL-QUOTIENT prototype passed exhaustive correctness tests, but was slower than the direct interpreter. See [X02 report](experiments/X02_REPORT.md). URF, RESOLVE and hardware are not implemented. Next X03: exact center-of-mass reduction. No new physical or hardware performance claims.
 
 Code MIT; documentation CC BY 4.0, with inherited notices preserved in [LICENSES](LICENSES/). No release tag is implied by this bootstrap.
