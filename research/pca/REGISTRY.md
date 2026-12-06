@@ -3,6 +3,7 @@
 Manually maintained draft index; full boilerplate generation not yet installed.
 
 - [D-0001](decisions/D-0001.md) — Record PCA as a separate research track
+- [D-0002](decisions/D-0002.md) — Scope Architect 0.1 to P00 validation and P01 analytical sweep
 - [C-0001](claims/C-0001.md) — Granularity tradeoff
 - [C-0002](claims/C-0002.md) — Active memory advantage
 - [C-0003](claims/C-0003.md) — Adaptive granularity
