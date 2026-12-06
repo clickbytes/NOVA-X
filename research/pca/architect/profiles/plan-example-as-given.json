@@ -1,0 +1,19 @@
+{
+  "schema": "pca-architect-0.1",
+  "name": "NOVA-X Architect plan example (literal translation)",
+  "status": "expected to be rejected; kept as a validator control",
+  "provenance": [
+    "Literal translation of the YAML sketch in the Architect proposal, 2026-12-06, without adding information.",
+    "The sketch gives a mesh without dimensions or endpoint count, no descriptor convention, and runtime adaptive granularity with no provisioned range or descriptor reservation."
+  ],
+  "physical": {
+    "compute": {"scalar_cores": 4, "vector_lanes": 16, "relational_engines": 8, "precision_bits": [32]},
+    "memory": {"capacity_bytes": 268435456, "banks": 16, "engines_per_bank": 2},
+    "microcode": {"instruction_bits": 32, "program_store_bytes": 4096, "registers": 8, "event_queue_depth": 64},
+    "fabric": {"topology": "mesh", "link_width_bits": 64}
+  },
+  "configurable": {
+    "memory": {"logical_block_bytes": 4096, "metadata_bytes_per_block": 32, "adaptive_granularity": true}
+  },
+  "dynamic": {"modes": ["delta", "quotient"]}
+}

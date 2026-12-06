@@ -1,0 +1,50 @@
+{
+  "schema": "pca-architect-0.1",
+  "classes": {
+    "P": "physical: fixed at manufacture or synthesis; never changed by a runtime request",
+    "C": "configurable: fixed at boot within physical capability",
+    "D": "dynamic: selectable at runtime within physical and boot-time limits"
+  },
+  "sections": ["physical", "physical.compute", "physical.memory", "physical.microcode", "physical.fabric", "configurable", "configurable.memory", "dynamic"],
+  "required_sections": ["physical", "physical.memory", "configurable", "configurable.memory"],
+  "top_level": {
+    "schema": {"type": "string", "required": true, "description": "Manifest schema id; only pca-architect-0.1 is supported"},
+    "name": {"type": "string", "required": true, "description": "Manifest name"},
+    "status": {"type": "string", "required": false, "description": "Free-text evidence status"},
+    "provenance": {"type": "string-list", "required": false, "description": "Free-text origin and translation notes"},
+    "limitations": {"type": "string-list", "required": false, "description": "Free-text limitations"},
+    "requests": {"type": "request-list", "required": false, "description": "Runtime change requests evaluated in order against the accepted state"}
+  },
+  "parameters": [
+    {"path": "physical.compute.scalar_cores", "unit": "count", "type": "int", "min": 0, "max": 4096, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.fabric.endpoints"], "description": "General-purpose scalar cores"},
+    {"path": "physical.compute.vector_lanes", "unit": "count", "type": "int", "min": 0, "max": 65536, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Installed vector lanes"},
+    {"path": "physical.compute.relational_engines", "unit": "count", "type": "int", "min": 0, "max": 65536, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Installed relational execution engines outside memory banks"},
+    {"path": "physical.compute.precision_bits", "unit": "bit", "type": "int-list", "unique": true, "enum": [8, 16, 32, 64], "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Supported arithmetic precisions; nonempty, unique"},
+    {"path": "physical.memory.capacity_bytes", "unit": "B", "type": "int", "min": 1, "max": 1125899906842624, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.memory.banks"], "description": "Physical memory capacity including metadata"},
+    {"path": "physical.memory.banks", "unit": "count", "type": "int", "min": 1, "max": 4096, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.memory.capacity_bytes"], "description": "Equal-sized banks; must divide capacity"},
+    {"path": "physical.memory.engines_per_bank", "unit": "count", "type": "int", "min": 0, "max": 64, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Programmable near-data engines per bank; 0 means passive memory"},
+    {"path": "physical.microcode.instruction_bits", "unit": "bit", "type": "int", "enum": [16, 32, 64], "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.microcode.program_store_bytes"], "description": "Local microcode instruction width"},
+    {"path": "physical.microcode.program_store_bytes", "unit": "B", "type": "int", "min": 2, "max": 1048576, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.microcode.instruction_bits"], "description": "Program store per bank, shared by its engines; multiple of instruction size"},
+    {"path": "physical.microcode.registers", "unit": "count", "type": "int", "min": 1, "max": 256, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Registers per engine context"},
+    {"path": "physical.microcode.event_queue_depth", "unit": "slots", "type": "int", "min": 1, "max": 65536, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Event queue slots per engine"},
+    {"path": "physical.fabric.topology", "unit": "enum", "type": "string", "enum": ["bus", "ring", "mesh", "crossbar"], "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.fabric.dimensions"], "description": "Physical interconnect topology"},
+    {"path": "physical.fabric.endpoints", "unit": "count", "type": "int", "min": 1, "max": 65536, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": ["physical.memory.banks", "physical.compute.scalar_cores"], "description": "Fabric attachment points; assumed >= banks + scalar cores"},
+    {"path": "physical.fabric.dimensions", "unit": "count", "type": "int-list", "min": 1, "max": 4096, "length": 2, "class": "P", "configured_at": "manufacture", "required": false, "depends_on": ["physical.fabric.topology", "physical.fabric.endpoints"], "description": "Mesh only: [x, y], product equals endpoints"},
+    {"path": "physical.fabric.link_width_bits", "unit": "bit", "type": "int", "min": 8, "max": 1024, "pow2": true, "class": "P", "configured_at": "manufacture", "required": true, "depends_on": [], "description": "Physical link width"},
+    {"path": "physical.runtime_modes", "unit": "enum", "type": "string-list", "unique": true, "enum": ["full", "delta", "quotient", "refine"], "class": "P", "configured_at": "manufacture", "required": false, "depends_on": ["dynamic.modes"], "description": "Installed execution strategies; default [full]"},
+    {"path": "physical.power_budget_w", "unit": "W", "type": "number", "exclusive_min": 0, "class": "P", "configured_at": "manufacture", "required": false, "depends_on": [], "description": "Hypothetical power envelope; accepted but not modeled in 0.1"},
+    {"path": "configurable.memory.payload_bytes", "unit": "B", "type": "int", "min": 1, "max": 1125899906842624, "class": "C", "configured_at": "boot", "required": false, "depends_on": ["physical.memory.capacity_bytes", "configurable.memory.logical_block_bytes", "configurable.memory.metadata_bytes_per_block"], "description": "Usable payload; default is the largest that fits"},
+    {"path": "configurable.memory.logical_block_bytes", "unit": "B", "type": "int", "min": 64, "max": 1073741824, "pow2": true, "class": "C", "configured_at": "boot; runtime only at an epoch boundary when adaptive granularity is provisioned", "required": true, "depends_on": ["physical.memory.capacity_bytes", "physical.memory.banks", "configurable.memory.adaptive_granularity"], "description": "Logical active block size Gl"},
+    {"path": "configurable.memory.metadata_bytes_per_block", "unit": "B", "type": "int", "min": 1, "max": 4096, "class": "C", "configured_at": "boot", "required": true, "depends_on": ["configurable.memory.descriptor_bits"], "description": "Descriptor storage per block m, co-located in the owning bank"},
+    {"path": "configurable.memory.descriptor_bits", "unit": "bit", "type": "int", "min": 1, "max": 32768, "class": "C", "configured_at": "boot", "required": true, "depends_on": ["configurable.memory.metadata_bytes_per_block"], "description": "Fixed descriptor fields of the declared convention; must fit metadata"},
+    {"path": "configurable.memory.metadata_placement", "unit": "enum", "type": "string", "enum": ["bank-local"], "class": "C", "configured_at": "boot", "required": false, "depends_on": [], "description": "Only bank-local co-location is modeled in 0.1"},
+    {"path": "configurable.memory.adaptive_granularity", "unit": "bool", "type": "bool", "class": "C", "configured_at": "boot", "required": false, "depends_on": ["configurable.memory.adaptive_min_block_bytes", "configurable.memory.adaptive_max_block_bytes", "configurable.memory.metadata_reserved_bytes", "configurable.memory.payload_bytes"], "description": "Provision runtime split/merge of logical blocks"},
+    {"path": "configurable.memory.adaptive_min_block_bytes", "unit": "B", "type": "int", "min": 64, "max": 1073741824, "pow2": true, "class": "C", "configured_at": "boot", "required": false, "depends_on": ["configurable.memory.adaptive_granularity"], "description": "Finest admitted logical block"},
+    {"path": "configurable.memory.adaptive_max_block_bytes", "unit": "B", "type": "int", "min": 64, "max": 1073741824, "pow2": true, "class": "C", "configured_at": "boot", "required": false, "depends_on": ["configurable.memory.adaptive_granularity"], "description": "Coarsest admitted logical block"},
+    {"path": "configurable.memory.metadata_reserved_bytes", "unit": "B", "type": "int", "min": 0, "max": 1125899906842624, "class": "C", "configured_at": "boot", "required": false, "depends_on": ["configurable.memory.adaptive_granularity", "physical.memory.banks"], "description": "Descriptor reservation for adaptive transitions; divisible by banks"},
+    {"path": "dynamic.modes", "unit": "enum", "type": "string-list", "unique": true, "enum": ["full", "delta", "quotient", "refine"], "class": "D", "configured_at": "runtime", "required": false, "depends_on": ["physical.runtime_modes"], "description": "Strategies selectable for this run; subset of installed modes"},
+    {"path": "dynamic.active_engines_per_bank", "unit": "count", "type": "int", "min": 0, "max": 64, "class": "D", "configured_at": "runtime", "required": false, "depends_on": ["physical.memory.engines_per_bank"], "description": "Powered engines per bank; cannot exceed installed engines"},
+    {"path": "dynamic.enabled_vector_lanes", "unit": "count", "type": "int", "min": 0, "max": 65536, "class": "D", "configured_at": "runtime", "required": false, "depends_on": ["physical.compute.vector_lanes"], "description": "Enabled vector lanes; cannot exceed installed lanes"},
+    {"path": "dynamic.precision_bits", "unit": "bit", "type": "int-list", "unique": true, "enum": [8, 16, 32, 64], "class": "D", "configured_at": "runtime", "required": false, "depends_on": ["physical.compute.precision_bits"], "description": "Precisions in use; subset of installed precisions"}
+  ]
+}

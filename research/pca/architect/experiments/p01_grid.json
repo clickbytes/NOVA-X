@@ -1,0 +1,35 @@
+{
+  "id": "PCA-P01-grid-0.1",
+  "status": "frozen before implementation; changes require a new grid id",
+  "units": {
+    "bytes": "B; binary prefixes KiB=2^10, MiB=2^20, GiB=2^30",
+    "activity": "exact rational fraction [numerator, denominator] of payload elements changed per epoch"
+  },
+  "modes": ["equal_payload", "equal_physical"],
+  "capacity_bytes": [4294967296, 17179869184, 34359738368, 68719476736],
+  "logical_block_bytes": [64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 67108864],
+  "banks": [4, 8, 16, 32, 64],
+  "engines_per_bank": [1, 2, 4, 8, 16],
+  "metadata_bytes_per_block": [8, 32, 128],
+  "activity": [[1, 100], [5, 100], [10, 100], [50, 100], [100, 100]],
+  "metadata_placement": "bank-local",
+  "patterns": {
+    "contiguous": {"kind": "contiguous", "element_bytes": 8, "alignment": "worst", "role": "training"},
+    "random": {"kind": "bernoulli", "element_bytes": 8, "role": "training"},
+    "clustered": {"kind": "bernoulli", "element_bytes": 256, "role": "held-out"}
+  },
+  "descriptor_conventions": {
+    "DC-0": {"role": "primary", "fields_bits": {"flags": 4, "owner_domain": 12, "version": 16, "program_id": 8, "trigger_mask": 8, "budget": 8}},
+    "DC-1": {"role": "sensitivity", "fields_bits": {"flags": 4, "owner_domain": 16, "version": 32, "program_id": 16, "trigger_mask": 16, "budget": 16}}
+  },
+  "selection": {
+    "candidate": ["logical_block_bytes", "metadata_bytes_per_block", "banks"],
+    "overhead_budgets": [[1, 1000], [1, 100], [1, 10]],
+    "min_dependency_refs": [0, 1, 4],
+    "training_patterns": ["contiguous", "random"],
+    "held_out_patterns": ["clustered"],
+    "score": "geometric mean of touched_per_changed over pattern x activity",
+    "tie_break": ["overhead", "-dependency_refs", "logical_block_bytes", "metadata_bytes_per_block", "banks"]
+  },
+  "search_budget_evaluations": 30000
+}

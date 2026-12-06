@@ -27,6 +27,13 @@ jobs:
         shell: bash
       - run: python3 experiments/x05_delta.py | tee x05-result.json
         shell: bash
+      - run: python3 -m architect test
+        working-directory: research/pca
+      - run: python3 -m architect validate architect/profiles/plan-example.json architect/profiles/pca-draft-0-migrated.json
+        working-directory: research/pca
+      - run: python3 -m architect sweep --check | tee ../../pca-p01-check.json
+        working-directory: research/pca
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-evidence
@@ -35,4 +42,5 @@ jobs:
             x03-result.json
             x04-result.json
             x05-result.json
+            pca-p01-check.json
             native/build/*.json

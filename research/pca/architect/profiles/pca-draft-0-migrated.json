@@ -1,0 +1,33 @@
+{
+  "schema": "pca-architect-0.1",
+  "name": "PCA illustrative profile migrated from profiles/example.json (pca-draft-0)",
+  "status": "illustrative input; not a verified hardware design",
+  "provenance": [
+    "Source: research/pca/profiles/example.json, schema pca-draft-0, left unchanged.",
+    "payload_capacity_bytes 268435456 -> configurable.memory.payload_bytes; physical capacity 281018368 derived as 16 banks x (16 MiB payload + 786432 B descriptor reservation).",
+    "active_engines_per_bank 4 -> physical.memory.engines_per_bank 4 (installed) and dynamic.active_engines_per_bank 4.",
+    "8x8 mesh -> 64 endpoints. adaptive_granularity provisioned with range 1-16 KiB and reservation 12582912 B.",
+    "power_budget_w 15 is a hypothetical constraint and is not modeled (W-UNMODELED)."
+  ],
+  "limitations": ["No physical feasibility model beyond capacity and attachment counts", "No area, energy or timing evidence"],
+  "physical": {
+    "compute": {"scalar_cores": 4, "vector_lanes": 32, "relational_engines": 16, "precision_bits": [8, 16, 32, 64]},
+    "memory": {"capacity_bytes": 281018368, "banks": 16, "engines_per_bank": 4},
+    "fabric": {"topology": "mesh", "endpoints": 64, "dimensions": [8, 8], "link_width_bits": 64},
+    "runtime_modes": ["full", "delta", "quotient", "refine"],
+    "power_budget_w": 15
+  },
+  "configurable": {
+    "memory": {
+      "payload_bytes": 268435456,
+      "logical_block_bytes": 4096,
+      "metadata_bytes_per_block": 32,
+      "descriptor_bits": 56,
+      "adaptive_granularity": true,
+      "adaptive_min_block_bytes": 1024,
+      "adaptive_max_block_bytes": 16384,
+      "metadata_reserved_bytes": 12582912
+    }
+  },
+  "dynamic": {"modes": ["delta", "quotient", "refine"], "active_engines_per_bank": 4}
+}
