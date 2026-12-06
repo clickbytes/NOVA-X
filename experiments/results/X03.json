@@ -1,0 +1,24 @@
+{
+  "protocol": "X03",
+  "counts": {
+    "cases": 320,
+    "exact_state_checks": 2000,
+    "full_pair_evaluations": 52080,
+    "full_particle_steps": 10416,
+    "reduced_steps": 1680,
+    "aggregate_input_particles": 1984
+  },
+  "negative_controls": {
+    "same_initial_aggregate": true,
+    "internal_energy": [
+      "2/3",
+      "8/3"
+    ],
+    "next_center_quadratic_field": [
+      "1/64",
+      "1/16"
+    ],
+    "invalid_requests_rejected": 5
+  },
+  "limits": "Exact rational semi-implicit discrete model only. Pair counts are oracle costs, not speedup over optimized mechanics. Contract field kind is caller-declared, not inferred or independently verified."
+}
