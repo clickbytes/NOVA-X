@@ -21,9 +21,12 @@ jobs:
       - run: python3 research/rel-processor/cost_model.py --test
       - run: python3 experiments/x02_quotient.py | tee x02-result.json
         shell: bash
+      - run: python3 experiments/x03_mechanics.py | tee x03-result.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
-          name: x02-evidence
+          name: nova-x-evidence
           path: |
             x02-result.json
+            x03-result.json
             native/build/*.json
