@@ -61,6 +61,6 @@ The upstream report records 20,000 generated programs and 300,874 state comparis
 
 ## Current status
 
-X00–X04 accepted: 5/12 roadmap gates (41.7%). Finite REL-QUOTIENT correctness passed, but timing was negative ([X02](experiments/X02_REPORT.md)). Exact discrete center-of-mass reduction passed ([X03](experiments/X03_REPORT.md)). A bounded typed URF0 interpreter passed four independent kernel families ([X04](experiments/X04_REPORT.md)). RESOLVE and hardware are not implemented. Next X05: incremental graph/event experiments. No new physical or hardware performance claims.
+X00–X05 accepted: 6/12 roadmap gates (50%). Finite REL-QUOTIENT correctness passed, but timing was negative ([X02](experiments/X02_REPORT.md)). Exact discrete center-of-mass reduction passed ([X03](experiments/X03_REPORT.md)). A bounded typed URF0 interpreter passed four independent kernel families ([X04](experiments/X04_REPORT.md)). REL-DELTA passed bounded dynamic graph and event tests ([X05](experiments/X05_REPORT.md)); timing is workload-dependent and does not establish superiority over strong incremental algorithms. RESOLVE and hardware are not implemented. Next X06: error-controlled stencil refinement. No new physical or hardware performance claims.
 
 Code MIT; documentation CC BY 4.0, with inherited notices preserved in [LICENSES](LICENSES/). No release tag is implied by this bootstrap.

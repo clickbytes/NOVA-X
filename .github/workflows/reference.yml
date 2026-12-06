@@ -25,6 +25,8 @@ jobs:
         shell: bash
       - run: python3 experiments/x04_urf.py | tee x04-result.json
         shell: bash
+      - run: python3 experiments/x05_delta.py | tee x05-result.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-evidence
@@ -32,4 +34,5 @@ jobs:
             x02-result.json
             x03-result.json
             x04-result.json
+            x05-result.json
             native/build/*.json
