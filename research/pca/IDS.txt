@@ -1,0 +1,25 @@
+# PCA-local permanent IDs; cite with PCA: prefix. Never delete or reuse.
+D-0001
+C-0001
+C-0002
+C-0003
+C-0004
+C-0005
+Q-0001
+Q-0002
+Q-0003
+Q-0004
+Q-0005
+T-0001
+T-0002
+T-0003
+T-0004
+T-0005
+T-0006
+S-0001
+S-0002
+S-0003
+S-0004
+S-0005
+S-0006
+I-0001

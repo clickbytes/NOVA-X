@@ -16,3 +16,7 @@ Fixed roadmap: implementation gates X00–X05 completed (6/12 = 50%); acceptance
 | Independent performance superiority | Not demonstrated |
 
 Evidence: [baseline](experiments/X00_X01_EVIDENCE.md), [X02 report](experiments/X02_REPORT.md), [raw output](experiments/results/X02.json). [X03 report](experiments/X03_REPORT.md), [raw output](experiments/results/X03.json). [X04 report](experiments/X04_REPORT.md), [raw output](experiments/results/X04.json). [X05 report](experiments/X05_REPORT.md), [raw output](experiments/results/X05.json). Next X06 error-controlled stencil refinement. Unresolved upstream questions remain NOVA's responsibility. Literature/novelty audit, strong cross-domain baselines and full research-boilerplate integration remain open. No release or hardware claim.
+
+## Separate PCA track
+
+[Parametric Computer Architecture](research/pca/README.md) recorded as conceptual research: physical/configurable/dynamic parameters, active memory, tile/fabric, system software and joint RESOLVE optimization. No PCA implementation or experiment validated. PCA-local records follow adapted boilerplate templates; full validator integration remains open. Core roadmap unchanged (6/12), next X06.
