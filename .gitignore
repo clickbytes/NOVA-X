@@ -4,3 +4,6 @@ native/build/
 .pytest_cache/
 *.vcd
 *.fst
+rtl/build/
+rtl/rel_core_prove/
+rtl/rel_core_cover/

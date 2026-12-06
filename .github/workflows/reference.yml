@@ -53,3 +53,35 @@ jobs:
             x07-result.json
             pca-p01-check.json
             native/build/*.json
+  rtl:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned oss-cad-suite 2026-12-06
+        run: |
+          curl -fsSL -o oss.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-06/oss-cad-suite-linux-x64-20261206.tgz
+          sha256sum oss.tgz | tee oss-cad-suite.sha256
+          tar -xzf oss.tgz
+          echo "$PWD/oss-cad-suite/bin" >> "$GITHUB_PATH"
+      - run: |
+          verilator --version
+          yosys -V
+          sby --help | head -1
+      - run: make -C rtl diff | sed -n '/^{/,/^}/p' | tee x08-diff.json
+        shell: bash
+      - run: cd rtl && bash mutation_check.sh | tee ../x08-mutants.txt
+        shell: bash
+      - run: cd rtl && sby -f rel_core.sby prove && sby -f rel_core.sby cover
+        shell: bash
+      - run: make -C rtl synth && cp rtl/build/synth_stat.txt x08-synth-stat.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-x-rtl-evidence
+          path: |
+            x08-diff.json
+            x08-mutants.txt
+            x08-synth-stat.txt
+            oss-cad-suite.sha256
+            rtl/rel_core_prove/status*
+            rtl/rel_core_cover/status*
