@@ -1,0 +1,5 @@
+bfs_noself: detected (exit 1; 56 failing cases)
+tri_add: detected (exit 1; assertion/crash: AssertionError)
+spring_sign: detected (exit 1; 24 failing cases)
+sparse_diag_dropped: detected (exit 1; 24 failing cases)
+fdtd_offset: detected (exit 1; 4 failing cases)
