@@ -1,0 +1,15 @@
+{
+  "format": "nova-rel-campaign/1",
+  "date": "2026-12-06",
+  "generator": "SplitMix64 (Steele et al. constants; implementation in native/harness.c)",
+  "seed": "20261206",
+  "programs": 20000,
+  "step_state_comparisons": 300874,
+  "opcode_execution_counts": {"NEW":20007,"GET":29636,"SET":8550,"COPY":28634,"JEQ":184093,"HALT":8396},
+  "jump_taken": 182931,
+  "jump_not_taken": 1162,
+  "terminal": {"halted":8396,"exhausted":1558,"failed":10046},
+  "errors": {"budget":1642,"oom":300,"null_source":8104,"bad_entity":0,"bad_opcode":0},
+  "divergences": 0,
+  "smallest_counterexample": null
+}

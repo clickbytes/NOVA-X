@@ -2,6 +2,65 @@
 
 **Compute only what matters.**
 
-Independent experimental continuation of [NOVA](https://github.com/clickbytes/NOVA), focused on observable-directed execution, verified reductions, adaptive state representations and native relational hardware.
+NOVA-X is the independent experimental continuation of [NOVA](https://github.com/clickbytes/NOVA), investigating observable-directed relational computation and architectures that can reduce the amount of work required for a specified result.
 
-Status: research bootstrap, not a released processor or validated performance result. See the forthcoming research documents in this repository. NOVA and MATTER retain their independent development paths.
+> Can the same bounded execution contract discover, select, verify and maintain cheaper representations of problems across different computational domains?
+
+The objective is not another universal instruction set, nor a claim of a new physical theory. The proposed differentiator is a measurable, sound mechanism for goal-conditioned computation, adaptive representation, incremental updates and hardware execution. Existing techniques provide strong baselines; novelty is unestablished.
+
+## Project boundaries
+
+| Project | Responsibility |
+|---|---|
+| [NOVA](https://github.com/clickbytes/NOVA) | Stable relational semantics, REL-CORE, REL-ASM, VM |
+| [MATTER](https://github.com/clickbytes/MATTER) | Contextual physical representations using its pinned NOVA dependency |
+| NOVA-X | Experimental REL-O, URF, RESOLVE, reduction verification and native hardware |
+
+NOVA-X imports a **selected source snapshot**, not the complete Git history or native GitHub fork relationship. Upstream is pinned at [bed7ee6](https://github.com/clickbytes/NOVA/commit/bed7ee6df1459fb5a3d44b2b2df9f9f7f90d44a8), branch research/rel-processor. NOVA and MATTER are not changed. See [UPSTREAM.md](UPSTREAM.md).
+
+## Research architecture
+
+```mermaid
+flowchart TD
+    A["Model + observable + horizon + error contract"] --> B["RESOLVE: choose a verified representation"]
+    B --> C["URF: typed execution descriptor"]
+    C --> D["REL-DELTA / QUOTIENT / REFINE"]
+    D --> E["CPU reference / REL-RTL / hybrid engine"]
+    E --> F["Result + correctness evidence + cost"]
+    F --> G["Monitor assumptions and invalidate"]
+    G --> B
+```
+
+RESOLVE must select from explicit bounded alternatives; it is not an oracle. If none meets the contract, run the full reference method or report unsupported. Account for all discovery, checking, conversion, monitoring and recovery costs.
+
+## Research and evidence
+
+- [Hypothesis and falsifiers](HYPOTHESIS.md)
+- [Research plan and fixed progress gates](ROADMAP.md)
+- [Experimental evolution and hardware alternatives](research/rel-processor/README.md)
+- [Universal Relational Format](research/rel-processor/URF.md)
+- [Observable-directed execution](research/rel-processor/OBSERVABLE_EXECUTION.md)
+- [Analytical cost model](research/rel-processor/cost_model.py)
+- [ASM-002 reference semantics](docs/REL_VM_ASM002.md)
+- [Historical upstream benchmark report](analysis/ASM002_REPORT.md)
+- [Agent operating instructions](AGENTS.md)
+- [Status and unresolved questions](STATUS.md)
+
+## Reproduce the inherited baseline
+
+On Linux x86-64 or WSL2, with a C17 compiler and make:
+
+```sh
+make -C native check
+make -C native sanitize
+python3 research/rel-processor/cost_model.py --test
+python3 research/rel-processor/cost_model.py
+```
+
+The upstream report records 20,000 generated programs and 300,874 state comparisons without divergence between C and Assembly. These are inherited, bounded results, not independently reproduced in NOVA-X. The cost model is analytical, not measured hardware performance.
+
+## Current status
+
+Research bootstrap. REL-O, URF executable implementation, RTL and measured performance validation: 0%. No new physical or hardware performance claims. First milestone: independently reproduce ASM-002 and implement observable partition refinement with a brute-force oracle.
+
+Code MIT; documentation CC BY 4.0, with inherited notices preserved in [LICENSES](LICENSES/). No release tag is implied by this bootstrap.

@@ -1,0 +1,14 @@
+name: Reference checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C native check
+      - run: make -C native sanitize
+      - run: python3 research/rel-processor/cost_model.py --test

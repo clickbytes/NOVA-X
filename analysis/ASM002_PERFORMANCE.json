@@ -1,0 +1,1245 @@
+{
+  "binary_sha256": "d6c398544bbbcccaa2970c49588b3c35660b18c7f32edf0992d6ecc6146094c0",
+  "build_flags": "-O2 -std=c17 -Wall -Wextra -Werror",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "date": "2026-12-06",
+  "format": "nova-rel-performance/1",
+  "platform": {
+    "machine": "x86_64",
+    "processor": "",
+    "release": "6.12.113+deb13-amd64",
+    "system": "Linux"
+  },
+  "protocol": {
+    "construction_ns": "workload case construction and bytecode image encoding",
+    "decoding_ns": "validated file-byte decoding and native instruction allocation",
+    "execution_ns": "C and Assembly execution timed independently on the same decoded program and initial state",
+    "initialization_ns": "copy of the identical prepared initial state into C and Assembly states",
+    "loading_ns": "read of each bytecode image and initial state from a temporary sequential workload file; filesystem cache may be warm",
+    "measurements_per_workload_per_process": 100,
+    "processes": 5,
+    "samples_per_workload": 500,
+    "statistics": "median and IQR from all measured runs pooled across the five fresh processes",
+    "verification_ns": "canonical final-state comparison; step-by-step comparisons are measured separately in the conformance campaign",
+    "warmups_per_workload_per_process": 10
+  },
+  "raw_process_medians": [
+    {
+      "process": 1,
+      "workloads": {
+        "addition": {
+          "allocations": 1668.0,
+          "asm_execution_ns": 8544.0,
+          "bytecode_file_bytes_sum": 39936.0,
+          "c_execution_ns": 10531.5,
+          "construction_ns": 76270.5,
+          "decoding_ns": 10179.0,
+          "entity_slots_free_sum": 2684.0,
+          "entity_slots_used_sum": 5508.0,
+          "initialization_ns": 8591.0,
+          "loading_ns": 24225.0,
+          "mean_bytes_per_occupied_entity_milli": 44323.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 38912.0,
+          "relation_slots_free_sum": 32768.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 167936.0,
+          "total_ns": 201906.0,
+          "unreachable_entities": 5268.0,
+          "verification_ns": 20529.0
+        },
+        "cm2": {
+          "allocations": 32.0,
+          "asm_execution_ns": 1497.0,
+          "bytecode_file_bytes_sum": 4672.0,
+          "c_execution_ns": 1481.5,
+          "construction_ns": 8705.5,
+          "decoding_ns": 748.5,
+          "entity_slots_free_sum": 432.0,
+          "entity_slots_used_sum": 80.0,
+          "initialization_ns": 537.0,
+          "loading_ns": 1790.5,
+          "mean_bytes_per_occupied_entity_milli": 148722.0,
+          "mean_bytes_per_occupied_relation_milli": 268959.0,
+          "native_program_bytes_sum": 4608.0,
+          "relation_slots_free_sum": 2000.0,
+          "relation_slots_used_sum": 48.0,
+          "searches": 88.0,
+          "state_bytes_sum": 10496.0,
+          "total_ns": 20597.5,
+          "unreachable_entities": 56.0,
+          "verification_ns": 1163.5
+        },
+        "conditionals": {
+          "allocations": 1.0,
+          "asm_execution_ns": 49.0,
+          "bytecode_file_bytes_sum": 200.0,
+          "c_execution_ns": 46.0,
+          "construction_ns": 3233.5,
+          "decoding_ns": 66.5,
+          "entity_slots_free_sum": 59.0,
+          "entity_slots_used_sum": 5.0,
+          "initialization_ns": 68.0,
+          "loading_ns": 348.0,
+          "mean_bytes_per_occupied_entity_milli": 273333.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 192.0,
+          "relation_slots_free_sum": 256.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 1312.0,
+          "total_ns": 5461.5,
+          "unreachable_entities": 1.0,
+          "verification_ns": 175.0
+        },
+        "graph_reachability": {
+          "allocations": 13824.0,
+          "asm_execution_ns": 963238.0,
+          "bytecode_file_bytes_sum": 14211072.0,
+          "c_execution_ns": 977891.5,
+          "construction_ns": 9277940.0,
+          "decoding_ns": 1657858.5,
+          "entity_slots_free_sum": 133632.0,
+          "entity_slots_used_sum": 13824.0,
+          "initialization_ns": 156454.0,
+          "loading_ns": 2440047.5,
+          "mean_bytes_per_occupied_entity_milli": 218666.0,
+          "mean_bytes_per_occupied_relation_milli": 169557.0,
+          "native_program_bytes_sum": 14192640.0,
+          "relation_slots_free_sum": 569088.0,
+          "relation_slots_used_sum": 20736.0,
+          "searches": 146304.0,
+          "state_bytes_sum": 3022848.0,
+          "total_ns": 17321222.0,
+          "unreachable_entities": 0.0,
+          "verification_ns": 362864.5
+        },
+        "unary": {
+          "allocations": 16.0,
+          "asm_execution_ns": 685.0,
+          "bytecode_file_bytes_sum": 2176.0,
+          "c_execution_ns": 688.0,
+          "construction_ns": 10762.5,
+          "decoding_ns": 1631.0,
+          "entity_slots_free_sum": 768.0,
+          "entity_slots_used_sum": 256.0,
+          "initialization_ns": 1082.0,
+          "loading_ns": 2801.0,
+          "mean_bytes_per_occupied_entity_milli": 141758.0,
+          "mean_bytes_per_occupied_relation_milli": 148612.0,
+          "native_program_bytes_sum": 2048.0,
+          "relation_slots_free_sum": 3871.0,
+          "relation_slots_used_sum": 225.0,
+          "searches": 32.0,
+          "state_bytes_sum": 20992.0,
+          "total_ns": 27418.5,
+          "unreachable_entities": 15.0,
+          "verification_ns": 2393.0
+        }
+      }
+    },
+    {
+      "process": 2,
+      "workloads": {
+        "addition": {
+          "allocations": 1668.0,
+          "asm_execution_ns": 8390.5,
+          "bytecode_file_bytes_sum": 39936.0,
+          "c_execution_ns": 10247.0,
+          "construction_ns": 74376.5,
+          "decoding_ns": 9837.0,
+          "entity_slots_free_sum": 2684.0,
+          "entity_slots_used_sum": 5508.0,
+          "initialization_ns": 8225.0,
+          "loading_ns": 23609.0,
+          "mean_bytes_per_occupied_entity_milli": 44323.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 38912.0,
+          "relation_slots_free_sum": 32768.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 167936.0,
+          "total_ns": 196551.5,
+          "unreachable_entities": 5268.0,
+          "verification_ns": 20160.5
+        },
+        "cm2": {
+          "allocations": 32.0,
+          "asm_execution_ns": 1453.5,
+          "bytecode_file_bytes_sum": 4672.0,
+          "c_execution_ns": 1439.5,
+          "construction_ns": 8356.0,
+          "decoding_ns": 713.0,
+          "entity_slots_free_sum": 432.0,
+          "entity_slots_used_sum": 80.0,
+          "initialization_ns": 510.0,
+          "loading_ns": 1730.5,
+          "mean_bytes_per_occupied_entity_milli": 148722.0,
+          "mean_bytes_per_occupied_relation_milli": 268959.0,
+          "native_program_bytes_sum": 4608.0,
+          "relation_slots_free_sum": 2000.0,
+          "relation_slots_used_sum": 48.0,
+          "searches": 88.0,
+          "state_bytes_sum": 10496.0,
+          "total_ns": 19513.0,
+          "unreachable_entities": 56.0,
+          "verification_ns": 1128.0
+        },
+        "conditionals": {
+          "allocations": 1.0,
+          "asm_execution_ns": 52.0,
+          "bytecode_file_bytes_sum": 200.0,
+          "c_execution_ns": 45.0,
+          "construction_ns": 3163.0,
+          "decoding_ns": 57.0,
+          "entity_slots_free_sum": 59.0,
+          "entity_slots_used_sum": 5.0,
+          "initialization_ns": 65.0,
+          "loading_ns": 333.0,
+          "mean_bytes_per_occupied_entity_milli": 273333.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 192.0,
+          "relation_slots_free_sum": 256.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 1312.0,
+          "total_ns": 5251.5,
+          "unreachable_entities": 1.0,
+          "verification_ns": 173.0
+        },
+        "graph_reachability": {
+          "allocations": 13824.0,
+          "asm_execution_ns": 944413.5,
+          "bytecode_file_bytes_sum": 14211072.0,
+          "c_execution_ns": 951788.5,
+          "construction_ns": 9092422.0,
+          "decoding_ns": 1622836.5,
+          "entity_slots_free_sum": 133632.0,
+          "entity_slots_used_sum": 13824.0,
+          "initialization_ns": 149374.5,
+          "loading_ns": 2381623.0,
+          "mean_bytes_per_occupied_entity_milli": 218666.0,
+          "mean_bytes_per_occupied_relation_milli": 169557.0,
+          "native_program_bytes_sum": 14192640.0,
+          "relation_slots_free_sum": 569088.0,
+          "relation_slots_used_sum": 20736.0,
+          "searches": 146304.0,
+          "state_bytes_sum": 3022848.0,
+          "total_ns": 16929508.0,
+          "unreachable_entities": 0.0,
+          "verification_ns": 355862.0
+        },
+        "unary": {
+          "allocations": 16.0,
+          "asm_execution_ns": 666.0,
+          "bytecode_file_bytes_sum": 2176.0,
+          "c_execution_ns": 679.5,
+          "construction_ns": 10609.0,
+          "decoding_ns": 749.5,
+          "entity_slots_free_sum": 768.0,
+          "entity_slots_used_sum": 256.0,
+          "initialization_ns": 1031.0,
+          "loading_ns": 2725.5,
+          "mean_bytes_per_occupied_entity_milli": 141758.0,
+          "mean_bytes_per_occupied_relation_milli": 148612.0,
+          "native_program_bytes_sum": 2048.0,
+          "relation_slots_free_sum": 3871.0,
+          "relation_slots_used_sum": 225.0,
+          "searches": 32.0,
+          "state_bytes_sum": 20992.0,
+          "total_ns": 25944.5,
+          "unreachable_entities": 15.0,
+          "verification_ns": 2165.0
+        }
+      }
+    },
+    {
+      "process": 3,
+      "workloads": {
+        "addition": {
+          "allocations": 1668.0,
+          "asm_execution_ns": 8359.5,
+          "bytecode_file_bytes_sum": 39936.0,
+          "c_execution_ns": 10410.0,
+          "construction_ns": 75175.0,
+          "decoding_ns": 10168.0,
+          "entity_slots_free_sum": 2684.0,
+          "entity_slots_used_sum": 5508.0,
+          "initialization_ns": 8331.0,
+          "loading_ns": 23627.5,
+          "mean_bytes_per_occupied_entity_milli": 44323.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 38912.0,
+          "relation_slots_free_sum": 32768.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 167936.0,
+          "total_ns": 198104.5,
+          "unreachable_entities": 5268.0,
+          "verification_ns": 20312.5
+        },
+        "cm2": {
+          "allocations": 32.0,
+          "asm_execution_ns": 1429.0,
+          "bytecode_file_bytes_sum": 4672.0,
+          "c_execution_ns": 1433.0,
+          "construction_ns": 8580.5,
+          "decoding_ns": 714.0,
+          "entity_slots_free_sum": 432.0,
+          "entity_slots_used_sum": 80.0,
+          "initialization_ns": 517.5,
+          "loading_ns": 1727.5,
+          "mean_bytes_per_occupied_entity_milli": 148722.0,
+          "mean_bytes_per_occupied_relation_milli": 268959.0,
+          "native_program_bytes_sum": 4608.0,
+          "relation_slots_free_sum": 2000.0,
+          "relation_slots_used_sum": 48.0,
+          "searches": 88.0,
+          "state_bytes_sum": 10496.0,
+          "total_ns": 19757.0,
+          "unreachable_entities": 56.0,
+          "verification_ns": 1133.0
+        },
+        "conditionals": {
+          "allocations": 1.0,
+          "asm_execution_ns": 42.0,
+          "bytecode_file_bytes_sum": 200.0,
+          "c_execution_ns": 42.0,
+          "construction_ns": 3281.5,
+          "decoding_ns": 56.0,
+          "entity_slots_free_sum": 59.0,
+          "entity_slots_used_sum": 5.0,
+          "initialization_ns": 66.0,
+          "loading_ns": 349.0,
+          "mean_bytes_per_occupied_entity_milli": 273333.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 192.0,
+          "relation_slots_free_sum": 256.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 1312.0,
+          "total_ns": 5370.0,
+          "unreachable_entities": 1.0,
+          "verification_ns": 174.0
+        },
+        "graph_reachability": {
+          "allocations": 13824.0,
+          "asm_execution_ns": 955406.0,
+          "bytecode_file_bytes_sum": 14211072.0,
+          "c_execution_ns": 954093.0,
+          "construction_ns": 9189532.0,
+          "decoding_ns": 1645867.5,
+          "entity_slots_free_sum": 133632.0,
+          "entity_slots_used_sum": 13824.0,
+          "initialization_ns": 152938.5,
+          "loading_ns": 2435509.5,
+          "mean_bytes_per_occupied_entity_milli": 218666.0,
+          "mean_bytes_per_occupied_relation_milli": 169557.0,
+          "native_program_bytes_sum": 14192640.0,
+          "relation_slots_free_sum": 569088.0,
+          "relation_slots_used_sum": 20736.0,
+          "searches": 146304.0,
+          "state_bytes_sum": 3022848.0,
+          "total_ns": 17155962.5,
+          "unreachable_entities": 0.0,
+          "verification_ns": 359120.0
+        },
+        "unary": {
+          "allocations": 16.0,
+          "asm_execution_ns": 692.0,
+          "bytecode_file_bytes_sum": 2176.0,
+          "c_execution_ns": 677.0,
+          "construction_ns": 10850.0,
+          "decoding_ns": 773.0,
+          "entity_slots_free_sum": 768.0,
+          "entity_slots_used_sum": 256.0,
+          "initialization_ns": 1067.0,
+          "loading_ns": 2788.5,
+          "mean_bytes_per_occupied_entity_milli": 141758.0,
+          "mean_bytes_per_occupied_relation_milli": 148612.0,
+          "native_program_bytes_sum": 2048.0,
+          "relation_slots_free_sum": 3871.0,
+          "relation_slots_used_sum": 225.0,
+          "searches": 32.0,
+          "state_bytes_sum": 20992.0,
+          "total_ns": 26466.5,
+          "unreachable_entities": 15.0,
+          "verification_ns": 2240.5
+        }
+      }
+    },
+    {
+      "process": 4,
+      "workloads": {
+        "addition": {
+          "allocations": 1668.0,
+          "asm_execution_ns": 8360.0,
+          "bytecode_file_bytes_sum": 39936.0,
+          "c_execution_ns": 10227.5,
+          "construction_ns": 74282.5,
+          "decoding_ns": 22471.0,
+          "entity_slots_free_sum": 2684.0,
+          "entity_slots_used_sum": 5508.0,
+          "initialization_ns": 8388.5,
+          "loading_ns": 23485.0,
+          "mean_bytes_per_occupied_entity_milli": 44323.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 38912.0,
+          "relation_slots_free_sum": 32768.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 167936.0,
+          "total_ns": 209670.5,
+          "unreachable_entities": 5268.0,
+          "verification_ns": 20277.5
+        },
+        "cm2": {
+          "allocations": 32.0,
+          "asm_execution_ns": 1453.0,
+          "bytecode_file_bytes_sum": 4672.0,
+          "c_execution_ns": 1441.5,
+          "construction_ns": 8477.5,
+          "decoding_ns": 791.0,
+          "entity_slots_free_sum": 432.0,
+          "entity_slots_used_sum": 80.0,
+          "initialization_ns": 531.0,
+          "loading_ns": 1712.0,
+          "mean_bytes_per_occupied_entity_milli": 148722.0,
+          "mean_bytes_per_occupied_relation_milli": 268959.0,
+          "native_program_bytes_sum": 4608.0,
+          "relation_slots_free_sum": 2000.0,
+          "relation_slots_used_sum": 48.0,
+          "searches": 88.0,
+          "state_bytes_sum": 10496.0,
+          "total_ns": 19779.5,
+          "unreachable_entities": 56.0,
+          "verification_ns": 1109.0
+        },
+        "conditionals": {
+          "allocations": 1.0,
+          "asm_execution_ns": 44.0,
+          "bytecode_file_bytes_sum": 200.0,
+          "c_execution_ns": 43.0,
+          "construction_ns": 3307.5,
+          "decoding_ns": 83.0,
+          "entity_slots_free_sum": 59.0,
+          "entity_slots_used_sum": 5.0,
+          "initialization_ns": 69.0,
+          "loading_ns": 343.0,
+          "mean_bytes_per_occupied_entity_milli": 273333.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 192.0,
+          "relation_slots_free_sum": 256.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 1312.0,
+          "total_ns": 5543.5,
+          "unreachable_entities": 1.0,
+          "verification_ns": 178.0
+        },
+        "graph_reachability": {
+          "allocations": 13824.0,
+          "asm_execution_ns": 962993.0,
+          "bytecode_file_bytes_sum": 14211072.0,
+          "c_execution_ns": 1022740.0,
+          "construction_ns": 9295861.5,
+          "decoding_ns": 1661699.5,
+          "entity_slots_free_sum": 133632.0,
+          "entity_slots_used_sum": 13824.0,
+          "initialization_ns": 156355.0,
+          "loading_ns": 2431757.5,
+          "mean_bytes_per_occupied_entity_milli": 218666.0,
+          "mean_bytes_per_occupied_relation_milli": 169557.0,
+          "native_program_bytes_sum": 14192640.0,
+          "relation_slots_free_sum": 569088.0,
+          "relation_slots_used_sum": 20736.0,
+          "searches": 146304.0,
+          "state_bytes_sum": 3022848.0,
+          "total_ns": 17445162.0,
+          "unreachable_entities": 0.0,
+          "verification_ns": 363168.5
+        },
+        "unary": {
+          "allocations": 16.0,
+          "asm_execution_ns": 662.0,
+          "bytecode_file_bytes_sum": 2176.0,
+          "c_execution_ns": 674.0,
+          "construction_ns": 10662.0,
+          "decoding_ns": 775.0,
+          "entity_slots_free_sum": 768.0,
+          "entity_slots_used_sum": 256.0,
+          "initialization_ns": 1061.0,
+          "loading_ns": 2722.0,
+          "mean_bytes_per_occupied_entity_milli": 141758.0,
+          "mean_bytes_per_occupied_relation_milli": 148612.0,
+          "native_program_bytes_sum": 2048.0,
+          "relation_slots_free_sum": 3871.0,
+          "relation_slots_used_sum": 225.0,
+          "searches": 32.0,
+          "state_bytes_sum": 20992.0,
+          "total_ns": 26083.0,
+          "unreachable_entities": 15.0,
+          "verification_ns": 2184.5
+        }
+      }
+    },
+    {
+      "process": 5,
+      "workloads": {
+        "addition": {
+          "allocations": 1668.0,
+          "asm_execution_ns": 8514.0,
+          "bytecode_file_bytes_sum": 39936.0,
+          "c_execution_ns": 10647.0,
+          "construction_ns": 76049.5,
+          "decoding_ns": 10260.0,
+          "entity_slots_free_sum": 2684.0,
+          "entity_slots_used_sum": 5508.0,
+          "initialization_ns": 8653.5,
+          "loading_ns": 24330.0,
+          "mean_bytes_per_occupied_entity_milli": 44323.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 38912.0,
+          "relation_slots_free_sum": 32768.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 167936.0,
+          "total_ns": 202406.0,
+          "unreachable_entities": 5268.0,
+          "verification_ns": 20764.5
+        },
+        "cm2": {
+          "allocations": 32.0,
+          "asm_execution_ns": 1452.0,
+          "bytecode_file_bytes_sum": 4672.0,
+          "c_execution_ns": 1459.0,
+          "construction_ns": 8626.0,
+          "decoding_ns": 726.5,
+          "entity_slots_free_sum": 432.0,
+          "entity_slots_used_sum": 80.0,
+          "initialization_ns": 535.0,
+          "loading_ns": 1777.0,
+          "mean_bytes_per_occupied_entity_milli": 148722.0,
+          "mean_bytes_per_occupied_relation_milli": 268959.0,
+          "native_program_bytes_sum": 4608.0,
+          "relation_slots_free_sum": 2000.0,
+          "relation_slots_used_sum": 48.0,
+          "searches": 88.0,
+          "state_bytes_sum": 10496.0,
+          "total_ns": 20051.0,
+          "unreachable_entities": 56.0,
+          "verification_ns": 1170.0
+        },
+        "conditionals": {
+          "allocations": 1.0,
+          "asm_execution_ns": 43.0,
+          "bytecode_file_bytes_sum": 200.0,
+          "c_execution_ns": 45.0,
+          "construction_ns": 3271.0,
+          "decoding_ns": 58.0,
+          "entity_slots_free_sum": 59.0,
+          "entity_slots_used_sum": 5.0,
+          "initialization_ns": 68.0,
+          "loading_ns": 342.0,
+          "mean_bytes_per_occupied_entity_milli": 273333.0,
+          "mean_bytes_per_occupied_relation_milli": 0.0,
+          "native_program_bytes_sum": 192.0,
+          "relation_slots_free_sum": 256.0,
+          "relation_slots_used_sum": 0.0,
+          "searches": 0.0,
+          "state_bytes_sum": 1312.0,
+          "total_ns": 5419.5,
+          "unreachable_entities": 1.0,
+          "verification_ns": 176.0
+        },
+        "graph_reachability": {
+          "allocations": 13824.0,
+          "asm_execution_ns": 966575.0,
+          "bytecode_file_bytes_sum": 14211072.0,
+          "c_execution_ns": 972090.0,
+          "construction_ns": 9287954.0,
+          "decoding_ns": 1654251.0,
+          "entity_slots_free_sum": 133632.0,
+          "entity_slots_used_sum": 13824.0,
+          "initialization_ns": 156107.0,
+          "loading_ns": 2437490.0,
+          "mean_bytes_per_occupied_entity_milli": 218666.0,
+          "mean_bytes_per_occupied_relation_milli": 169557.0,
+          "native_program_bytes_sum": 14192640.0,
+          "relation_slots_free_sum": 569088.0,
+          "relation_slots_used_sum": 20736.0,
+          "searches": 146304.0,
+          "state_bytes_sum": 3022848.0,
+          "total_ns": 17387774.5,
+          "unreachable_entities": 0.0,
+          "verification_ns": 364307.0
+        },
+        "unary": {
+          "allocations": 16.0,
+          "asm_execution_ns": 661.5,
+          "bytecode_file_bytes_sum": 2176.0,
+          "c_execution_ns": 675.0,
+          "construction_ns": 10612.0,
+          "decoding_ns": 739.5,
+          "entity_slots_free_sum": 768.0,
+          "entity_slots_used_sum": 256.0,
+          "initialization_ns": 1062.5,
+          "loading_ns": 2771.5,
+          "mean_bytes_per_occupied_entity_milli": 141758.0,
+          "mean_bytes_per_occupied_relation_milli": 148612.0,
+          "native_program_bytes_sum": 2048.0,
+          "relation_slots_free_sum": 3871.0,
+          "relation_slots_used_sum": 225.0,
+          "searches": 32.0,
+          "state_bytes_sum": 20992.0,
+          "total_ns": 26065.5,
+          "unreachable_entities": 15.0,
+          "verification_ns": 2210.0
+        }
+      }
+    }
+  ],
+  "source_commit": "6037972d2c46d23c4bc4e10f4b6cfd7c781a5043",
+  "source_sha256": {
+    "analysis/benchmark_asm002.py": "ec8c2ef10d37ef39d1f1fad781d964be4222c8dd7d17255c55b0603b562f494b",
+    "native/Makefile": "bcc3bdb08812e2f37a588c388fc2292479d11dbeadf93bea078fab056117ca12",
+    "native/harness.c": "554fc063c742eb26df895905754aa4eec3693b1eb5214974d35b84069fbee9e8",
+    "native/rel_vm.S": "5670a06829e3e6c545d83469f824f8ad6951ec46c625f873102d5000e68835a0",
+    "native/rel_vm.c": "da8b8ec2999818cabd195ba9584e87094f621d2dfd6743863a96bac26581760c",
+    "native/rel_vm.h": "26ec206e43651d36dd4ff98c33b6cf282160b6812a63d8bee996c607a6d397dc",
+    "native/rel_vm_offsets.h": "bbc9ff464dd900c2291cb3824327dfe8ee38e57146690253352d6368fdb16cba"
+  },
+  "workloads": {
+    "addition": {
+      "cases_per_measurement": 256,
+      "measurements": 500,
+      "metrics": {
+        "allocations": {
+          "iqr": 0.0,
+          "median": 1668.0,
+          "q1": 1668.0,
+          "q3": 1668.0
+        },
+        "asm_execution_ns": {
+          "iqr": 164.5,
+          "median": 8400.0,
+          "q1": 8354.0,
+          "q3": 8518.5
+        },
+        "bytecode_file_bytes_sum": {
+          "iqr": 0.0,
+          "median": 39936.0,
+          "q1": 39936.0,
+          "q3": 39936.0
+        },
+        "c_execution_ns": {
+          "iqr": 344.0,
+          "median": 10440.0,
+          "q1": 10263.0,
+          "q3": 10607.0
+        },
+        "construction_ns": {
+          "iqr": 1704.5,
+          "median": 75130.0,
+          "q1": 74414.0,
+          "q3": 76118.5
+        },
+        "decoding_ns": {
+          "iqr": 335.0,
+          "median": 10195.5,
+          "q1": 10039.0,
+          "q3": 10374.0
+        },
+        "entity_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 2684.0,
+          "q1": 2684.0,
+          "q3": 2684.0
+        },
+        "entity_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 5508.0,
+          "q1": 5508.0,
+          "q3": 5508.0
+        },
+        "initialization_ns": {
+          "iqr": 292.5,
+          "median": 8396.0,
+          "q1": 8324.0,
+          "q3": 8616.5
+        },
+        "loading_ns": {
+          "iqr": 703.0,
+          "median": 23721.0,
+          "q1": 23568.0,
+          "q3": 24271.0
+        },
+        "mean_bytes_per_occupied_entity_milli": {
+          "iqr": 0.0,
+          "median": 44323.0,
+          "q1": 44323.0,
+          "q3": 44323.0
+        },
+        "mean_bytes_per_occupied_relation_milli": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "native_program_bytes_sum": {
+          "iqr": 0.0,
+          "median": 38912.0,
+          "q1": 38912.0,
+          "q3": 38912.0
+        },
+        "relation_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 32768.0,
+          "q1": 32768.0,
+          "q3": 32768.0
+        },
+        "relation_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "searches": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "state_bytes_sum": {
+          "iqr": 0.0,
+          "median": 167936.0,
+          "q1": 167936.0,
+          "q3": 167936.0
+        },
+        "total_ns": {
+          "iqr": 10339.5,
+          "median": 201700.5,
+          "q1": 197760.0,
+          "q3": 208099.5
+        },
+        "unreachable_entities": {
+          "iqr": 0.0,
+          "median": 5268.0,
+          "q1": 5268.0,
+          "q3": 5268.0
+        },
+        "verification_ns": {
+          "iqr": 439.5,
+          "median": 20336.5,
+          "q1": 20182.5,
+          "q3": 20622.0
+        }
+      }
+    },
+    "cm2": {
+      "cases_per_measurement": 16,
+      "measurements": 500,
+      "metrics": {
+        "allocations": {
+          "iqr": 0.0,
+          "median": 32.0,
+          "q1": 32.0,
+          "q3": 32.0
+        },
+        "asm_execution_ns": {
+          "iqr": 38.0,
+          "median": 1454.0,
+          "q1": 1439.0,
+          "q3": 1477.0
+        },
+        "bytecode_file_bytes_sum": {
+          "iqr": 0.0,
+          "median": 4672.0,
+          "q1": 4672.0,
+          "q3": 4672.0
+        },
+        "c_execution_ns": {
+          "iqr": 50.0,
+          "median": 1453.0,
+          "q1": 1431.0,
+          "q3": 1481.0
+        },
+        "construction_ns": {
+          "iqr": 469.5,
+          "median": 8561.0,
+          "q1": 8349.0,
+          "q3": 8818.5
+        },
+        "decoding_ns": {
+          "iqr": 42.0,
+          "median": 726.5,
+          "q1": 715.0,
+          "q3": 757.0
+        },
+        "entity_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 432.0,
+          "q1": 432.0,
+          "q3": 432.0
+        },
+        "entity_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 80.0,
+          "q1": 80.0,
+          "q3": 80.0
+        },
+        "initialization_ns": {
+          "iqr": 21.0,
+          "median": 529.0,
+          "q1": 515.0,
+          "q3": 536.0
+        },
+        "loading_ns": {
+          "iqr": 58.0,
+          "median": 1739.5,
+          "q1": 1723.0,
+          "q3": 1781.0
+        },
+        "mean_bytes_per_occupied_entity_milli": {
+          "iqr": 0.0,
+          "median": 148722.0,
+          "q1": 148722.0,
+          "q3": 148722.0
+        },
+        "mean_bytes_per_occupied_relation_milli": {
+          "iqr": 0.0,
+          "median": 268959.0,
+          "q1": 268959.0,
+          "q3": 268959.0
+        },
+        "native_program_bytes_sum": {
+          "iqr": 0.0,
+          "median": 4608.0,
+          "q1": 4608.0,
+          "q3": 4608.0
+        },
+        "relation_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 2000.0,
+          "q1": 2000.0,
+          "q3": 2000.0
+        },
+        "relation_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 48.0,
+          "q1": 48.0,
+          "q3": 48.0
+        },
+        "searches": {
+          "iqr": 0.0,
+          "median": 88.0,
+          "q1": 88.0,
+          "q3": 88.0
+        },
+        "state_bytes_sum": {
+          "iqr": 0.0,
+          "median": 10496.0,
+          "q1": 10496.0,
+          "q3": 10496.0
+        },
+        "total_ns": {
+          "iqr": 754.5,
+          "median": 19912.0,
+          "q1": 19551.0,
+          "q3": 20305.5
+        },
+        "unreachable_entities": {
+          "iqr": 0.0,
+          "median": 56.0,
+          "q1": 56.0,
+          "q3": 56.0
+        },
+        "verification_ns": {
+          "iqr": 63.5,
+          "median": 1143.0,
+          "q1": 1111.5,
+          "q3": 1175.0
+        }
+      }
+    },
+    "conditionals": {
+      "cases_per_measurement": 2,
+      "measurements": 500,
+      "metrics": {
+        "allocations": {
+          "iqr": 0.0,
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0
+        },
+        "asm_execution_ns": {
+          "iqr": 7.0,
+          "median": 45.0,
+          "q1": 43.0,
+          "q3": 50.0
+        },
+        "bytecode_file_bytes_sum": {
+          "iqr": 0.0,
+          "median": 200.0,
+          "q1": 200.0,
+          "q3": 200.0
+        },
+        "c_execution_ns": {
+          "iqr": 2.0,
+          "median": 44.0,
+          "q1": 43.0,
+          "q3": 45.0
+        },
+        "construction_ns": {
+          "iqr": 249.5,
+          "median": 3263.5,
+          "q1": 3176.0,
+          "q3": 3425.5
+        },
+        "decoding_ns": {
+          "iqr": 24.5,
+          "median": 58.0,
+          "q1": 56.5,
+          "q3": 81.0
+        },
+        "entity_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 59.0,
+          "q1": 59.0,
+          "q3": 59.0
+        },
+        "entity_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 5.0,
+          "q1": 5.0,
+          "q3": 5.0
+        },
+        "initialization_ns": {
+          "iqr": 3.0,
+          "median": 67.0,
+          "q1": 66.0,
+          "q3": 69.0
+        },
+        "loading_ns": {
+          "iqr": 10.0,
+          "median": 343.0,
+          "q1": 338.0,
+          "q3": 348.0
+        },
+        "mean_bytes_per_occupied_entity_milli": {
+          "iqr": 0.0,
+          "median": 273333.0,
+          "q1": 273333.0,
+          "q3": 273333.0
+        },
+        "mean_bytes_per_occupied_relation_milli": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "native_program_bytes_sum": {
+          "iqr": 0.0,
+          "median": 192.0,
+          "q1": 192.0,
+          "q3": 192.0
+        },
+        "relation_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 256.0,
+          "q1": 256.0,
+          "q3": 256.0
+        },
+        "relation_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "searches": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "state_bytes_sum": {
+          "iqr": 0.0,
+          "median": 1312.0,
+          "q1": 1312.0,
+          "q3": 1312.0
+        },
+        "total_ns": {
+          "iqr": 314.0,
+          "median": 5428.5,
+          "q1": 5293.5,
+          "q3": 5607.5
+        },
+        "unreachable_entities": {
+          "iqr": 0.0,
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0
+        },
+        "verification_ns": {
+          "iqr": 4.0,
+          "median": 175.0,
+          "q1": 173.0,
+          "q3": 177.0
+        }
+      }
+    },
+    "graph_reachability": {
+      "cases_per_measurement": 4608,
+      "measurements": 500,
+      "metrics": {
+        "allocations": {
+          "iqr": 0.0,
+          "median": 13824.0,
+          "q1": 13824.0,
+          "q3": 13824.0
+        },
+        "asm_execution_ns": {
+          "iqr": 13323.5,
+          "median": 962413.5,
+          "q1": 953551.0,
+          "q3": 966874.5
+        },
+        "bytecode_file_bytes_sum": {
+          "iqr": 0.0,
+          "median": 14211072.0,
+          "q1": 14211072.0,
+          "q3": 14211072.0
+        },
+        "c_execution_ns": {
+          "iqr": 69139.5,
+          "median": 972399.5,
+          "q1": 956232.5,
+          "q3": 1025372.0
+        },
+        "construction_ns": {
+          "iqr": 150239.0,
+          "median": 9267214.0,
+          "q1": 9158986.0,
+          "q3": 9309225.0
+        },
+        "decoding_ns": {
+          "iqr": 21093.0,
+          "median": 1654433.0,
+          "q1": 1642132.5,
+          "q3": 1663225.5
+        },
+        "entity_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 133632.0,
+          "q1": 133632.0,
+          "q3": 133632.0
+        },
+        "entity_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 13824.0,
+          "q1": 13824.0,
+          "q3": 13824.0
+        },
+        "initialization_ns": {
+          "iqr": 3977.5,
+          "median": 156097.5,
+          "q1": 152461.0,
+          "q3": 156438.5
+        },
+        "loading_ns": {
+          "iqr": 118169.0,
+          "median": 2427234.5,
+          "q1": 2379858.5,
+          "q3": 2498027.5
+        },
+        "mean_bytes_per_occupied_entity_milli": {
+          "iqr": 0.0,
+          "median": 218666.0,
+          "q1": 218666.0,
+          "q3": 218666.0
+        },
+        "mean_bytes_per_occupied_relation_milli": {
+          "iqr": 0.0,
+          "median": 169557.0,
+          "q1": 169557.0,
+          "q3": 169557.0
+        },
+        "native_program_bytes_sum": {
+          "iqr": 0.0,
+          "median": 14192640.0,
+          "q1": 14192640.0,
+          "q3": 14192640.0
+        },
+        "relation_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 569088.0,
+          "q1": 569088.0,
+          "q3": 569088.0
+        },
+        "relation_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 20736.0,
+          "q1": 20736.0,
+          "q3": 20736.0
+        },
+        "searches": {
+          "iqr": 0.0,
+          "median": 146304.0,
+          "q1": 146304.0,
+          "q3": 146304.0
+        },
+        "state_bytes_sum": {
+          "iqr": 0.0,
+          "median": 3022848.0,
+          "q1": 3022848.0,
+          "q3": 3022848.0
+        },
+        "total_ns": {
+          "iqr": 411698.5,
+          "median": 17294776.5,
+          "q1": 17117173.5,
+          "q3": 17528872.0
+        },
+        "unreachable_entities": {
+          "iqr": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        },
+        "verification_ns": {
+          "iqr": 6033.5,
+          "median": 362632.5,
+          "q1": 358141.0,
+          "q3": 364174.5
+        }
+      }
+    },
+    "unary": {
+      "cases_per_measurement": 32,
+      "measurements": 500,
+      "metrics": {
+        "allocations": {
+          "iqr": 0.0,
+          "median": 16.0,
+          "q1": 16.0,
+          "q3": 16.0
+        },
+        "asm_execution_ns": {
+          "iqr": 24.0,
+          "median": 673.0,
+          "q1": 662.0,
+          "q3": 686.0
+        },
+        "bytecode_file_bytes_sum": {
+          "iqr": 0.0,
+          "median": 2176.0,
+          "q1": 2176.0,
+          "q3": 2176.0
+        },
+        "c_execution_ns": {
+          "iqr": 18.0,
+          "median": 680.0,
+          "q1": 670.0,
+          "q3": 688.0
+        },
+        "construction_ns": {
+          "iqr": 514.5,
+          "median": 10703.0,
+          "q1": 10485.0,
+          "q3": 10999.5
+        },
+        "decoding_ns": {
+          "iqr": 43.0,
+          "median": 771.0,
+          "q1": 749.0,
+          "q3": 792.0
+        },
+        "entity_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 768.0,
+          "q1": 768.0,
+          "q3": 768.0
+        },
+        "entity_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 256.0,
+          "q1": 256.0,
+          "q3": 256.0
+        },
+        "initialization_ns": {
+          "iqr": 27.0,
+          "median": 1061.0,
+          "q1": 1053.0,
+          "q3": 1080.0
+        },
+        "loading_ns": {
+          "iqr": 83.0,
+          "median": 2777.0,
+          "q1": 2731.0,
+          "q3": 2814.0
+        },
+        "mean_bytes_per_occupied_entity_milli": {
+          "iqr": 0.0,
+          "median": 141758.0,
+          "q1": 141758.0,
+          "q3": 141758.0
+        },
+        "mean_bytes_per_occupied_relation_milli": {
+          "iqr": 0.0,
+          "median": 148612.0,
+          "q1": 148612.0,
+          "q3": 148612.0
+        },
+        "native_program_bytes_sum": {
+          "iqr": 0.0,
+          "median": 2048.0,
+          "q1": 2048.0,
+          "q3": 2048.0
+        },
+        "relation_slots_free_sum": {
+          "iqr": 0.0,
+          "median": 3871.0,
+          "q1": 3871.0,
+          "q3": 3871.0
+        },
+        "relation_slots_used_sum": {
+          "iqr": 0.0,
+          "median": 225.0,
+          "q1": 225.0,
+          "q3": 225.0
+        },
+        "searches": {
+          "iqr": 0.0,
+          "median": 32.0,
+          "q1": 32.0,
+          "q3": 32.0
+        },
+        "state_bytes_sum": {
+          "iqr": 0.0,
+          "median": 20992.0,
+          "q1": 20992.0,
+          "q3": 20992.0
+        },
+        "total_ns": {
+          "iqr": 1268.0,
+          "median": 26342.0,
+          "q1": 25882.5,
+          "q3": 27150.5
+        },
+        "unreachable_entities": {
+          "iqr": 0.0,
+          "median": 15.0,
+          "q1": 15.0,
+          "q3": 15.0
+        },
+        "verification_ns": {
+          "iqr": 150.5,
+          "median": 2220.0,
+          "q1": 2165.5,
+          "q3": 2316.0
+        }
+      }
+    }
+  }
+}
