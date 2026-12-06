@@ -1,0 +1,76 @@
+{
+  "protocol": "X02",
+  "counts": {
+    "machines": 5898,
+    "layers": 23592,
+    "state_scans": 176260,
+    "edge_scans": 211512,
+    "representative_transition_cells": 159936,
+    "trace_checks": 264390,
+    "oracle_transitions": 599284,
+    "pair_checks": 210984,
+    "transition_checks": 211512
+  },
+  "controls": {
+    "redundant": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "unique": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "delayed": [
+      2,
+      3,
+      3
+    ],
+    "invalid_requests_rejected": 5
+  },
+  "cost": {
+    "queries_per_rep": 4096,
+    "setup_ns": [
+      10120229,
+      10077127,
+      9973316,
+      10073820,
+      10093580
+    ],
+    "direct_ns": [
+      1389921,
+      1622873,
+      1199667,
+      1224713,
+      1289492
+    ],
+    "reduced_ns": [
+      2945523,
+      2844920,
+      2788269,
+      2857631,
+      2821572
+    ],
+    "median_setup_ns": 10077127,
+    "median_direct_ns": 1289492,
+    "median_reduced_ns": 2844920,
+    "break_even_queries": null,
+    "direct_transition_cells": 8192,
+    "quotient_transition_cells": 32,
+    "all_layer_mapping_cells": 36864,
+    "note": "Logical entries; no Python RSS or hardware speed claim."
+  }
+}
