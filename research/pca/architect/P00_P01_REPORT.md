@@ -14,7 +14,7 @@ Everything below is a consequence of the declared counting model. Nothing was me
 | 4. Controls | f = 0 gives 0 active blocks for every accepted machine and pattern; f = 100 % activates all N blocks; touched/changed never below 1; overhead monotone in m (both modes) and in Gl (equal payload); 0 violations |
 | 5. Independent oracle | byte-level placement (2,745 bank cases), payload fit, every subset of changed elements and every run offset on scaled-down machines, and closed-form recomputation of all 26,925 accepted rows (every integer exact, floats within 1e-9) agree |
 | 6. Fronts | fast nondominated filter equals brute-force pairwise dominance in all 120 scenarios and all 120 granularity fronts |
-| 7. Determinism | identical rows and summary on a second in-process run and on `sweep --check`; the model uses only IEEE +, −, ×, ÷ so the hash is intended to hold across platforms (CI check below) |
+| 7. Determinism | identical rows and summary on a second in-process run and on `sweep --check`; [CI run 47683939120](https://github.com/clickbytes/NOVA-X/actions/runs/47683939120), job 146191119149 (CPython 3.14.4, Linux x86-64, glibc 2.43) reproduced rows sha256 529b26ef… from the committed Windows-generated file with no differences, and passed all 26 tests |
 
 ## Predictions against results
 
