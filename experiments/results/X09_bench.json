@@ -1,0 +1,19 @@
+{
+  "gate": "X09",
+  "matrices_per_family": 100,
+  "wrong_results": {"gre": 0, "pico_fast": 0, "pico_small": 0},
+  "unfinished": {"gre": 0, "pico_fast": 0, "pico_small": 0},
+  "per_matrix_ratio_pico_fast_over_gre": {"min": 7.857, "max": 9.547},
+  "families": {
+    "random_sparse": {"matrices": 100, "rows": 1166, "nonzeros": 5676, "cycles": {"gre": 46462, "pico_fast": 380632, "pico_small": 588528}, "bus_transfers": {"gre": 19460, "pico_fast": 98842, "pico_small": 98842}, "instruction_fetches": {"pico_fast": 77716, "pico_small": 77716}, "ratio_fast_over_gre": 8.192, "ratio_small_over_gre": 12.667},
+    "tridiagonal_stencil": {"matrices": 100, "rows": 1613, "nonzeros": 4639, "cycles": {"gre": 41438, "pico_fast": 356912, "pico_small": 530568}, "bus_transfers": {"gre": 17243, "pico_fast": 92454, "pico_small": 92454}, "instruction_fetches": {"pico_fast": 73098, "pico_small": 73098}, "ratio_fast_over_gre": 8.613, "ratio_small_over_gre": 12.804},
+    "dense_rows": {"matrices": 100, "rows": 867, "nonzeros": 7124, "cycles": {"gre": 55103, "pico_fast": 444850, "pico_small": 704982}, "bus_transfers": {"gre": 23206, "pico_fast": 115308, "pico_small": 115308}, "instruction_fetches": {"pico_fast": 90735, "pico_small": 90735}, "ratio_fast_over_gre": 8.073, "ratio_small_over_gre": 12.794},
+    "boolean_graph_step": {"matrices": 100, "rows": 1450, "nonzeros": 4182, "cycles": {"gre": 37424, "pico_fast": 322128, "pico_small": 478680}, "bus_transfers": {"gre": 15546, "pico_fast": 83448, "pico_small": 83448}, "instruction_fetches": {"pico_fast": 65952, "pico_small": 65952}, "ratio_fast_over_gre": 8.608, "ratio_small_over_gre": 12.791},
+    "edge_cases": {"matrices": 100, "rows": 359, "nonzeros": 558, "cycles": {"gre": 6601, "pico_fast": 56844, "pico_small": 78012}, "bus_transfers": {"gre": 2492, "pico_fast": 14839, "pico_small": 14839}, "instruction_fetches": {"pico_fast": 11488, "pico_small": 11488}, "ratio_fast_over_gre": 8.611, "ratio_small_over_gre": 11.818}
+  },
+  "total_cycles": {"gre": 187028, "pico_fast": 1561366, "pico_small": 2380770},
+  "total_ratio_fast_over_gre": 8.348,
+  "total_ratio_small_over_gre": 12.729,
+  "total_nonzeros": 22179,
+  "first_failure": ""
+}

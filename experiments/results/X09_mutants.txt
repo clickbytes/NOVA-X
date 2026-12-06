@@ -1,0 +1,6 @@
+G1_skip_last_nonzero: detected (wrong=48 unfinished=0 of 50 matrices)
+G2_acc_not_reset: detected (wrong=45 unfinished=0 of 50 matrices)
+G3_x_indexed_by_k: detected (wrong=45 unfinished=0 of 50 matrices)
+G4_write_wrong_row: detected (wrong=48 unfinished=0 of 50 matrices)
+G5_add_instead_of_mul: detected (wrong=48 unfinished=0 of 50 matrices)
+G6_rowptr_off_by_one: detected (wrong=48 unfinished=0 of 50 matrices)

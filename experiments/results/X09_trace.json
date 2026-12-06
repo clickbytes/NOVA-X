@@ -1,0 +1,50 @@
+{
+  "protocol": "X09-trace",
+  "seed": 20261206,
+  "families": {
+    "bfs_step": {
+      "tuples": 455,
+      "loads": 455,
+      "primitive_ops": 0,
+      "reductions": 455,
+      "output_writes": 64,
+      "loads_per_tuple": 1.0,
+      "ops_per_tuple": 0.0,
+      "reductions_per_tuple": 1.0,
+      "loads_share_of_events": 0.467
+    },
+    "gemm": {
+      "tuples": 4096,
+      "loads": 8192,
+      "primitive_ops": 4096,
+      "reductions": 4096,
+      "output_writes": 256,
+      "loads_per_tuple": 2.0,
+      "ops_per_tuple": 1.0,
+      "reductions_per_tuple": 1.0,
+      "loads_share_of_events": 0.492
+    },
+    "stencil": {
+      "tuples": 190,
+      "loads": 380,
+      "primitive_ops": 190,
+      "reductions": 190,
+      "output_writes": 64,
+      "loads_per_tuple": 2.0,
+      "ops_per_tuple": 1.0,
+      "reductions_per_tuple": 1.0,
+      "loads_share_of_events": 0.461
+    },
+    "pair_force": {
+      "tuples": 4032,
+      "loads": 8064,
+      "primitive_ops": 8064,
+      "reductions": 4032,
+      "output_writes": 64,
+      "loads_per_tuple": 2.0,
+      "ops_per_tuple": 2.0,
+      "reductions_per_tuple": 1.0,
+      "loads_share_of_events": 0.399
+    }
+  }
+}

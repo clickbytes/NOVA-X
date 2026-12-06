@@ -34,6 +34,8 @@ jobs:
         shell: bash
       - run: python3 experiments/x07_resolve.py | tee x07-result.json
         shell: bash
+      - run: python3 experiments/x09_trace.py | tee x09-trace.json
+        shell: bash
       - run: python3 -m architect test
         working-directory: research/pca
       - run: python3 -m architect validate architect/profiles/plan-example.json architect/profiles/pca-draft-0-migrated.json
@@ -51,6 +53,7 @@ jobs:
             x05-result.json
             x06-result.json
             x07-result.json
+            x09-trace.json
             pca-p01-check.json
             native/build/*.json
   rtl:
@@ -75,6 +78,14 @@ jobs:
         shell: bash
       - run: make -C rtl synth && cp rtl/build/synth_stat.txt x08-synth-stat.txt
         shell: bash
+      - run: make -C rtl x09 | sed -n '/^{/,/^}/p' | tee x09-bench.json
+        shell: bash
+      - run: cd rtl && bash mutation_x09.sh | tee ../x09-mutants.txt
+        shell: bash
+      - run: |
+          make -C rtl x09-synth
+          for f in gre pico_fast pico_small; do echo "== $f"; cat rtl/build/synth_$f.txt; done | tee x09-synth-stat.txt
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-rtl-evidence
@@ -82,6 +93,9 @@ jobs:
             x08-diff.json
             x08-mutants.txt
             x08-synth-stat.txt
+            x09-bench.json
+            x09-mutants.txt
+            x09-synth-stat.txt
             oss-cad-suite.sha256
             rtl/rel_core_prove/status*
             rtl/rel_core_cover/status*
