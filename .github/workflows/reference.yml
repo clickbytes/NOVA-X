@@ -30,6 +30,8 @@ jobs:
         shell: bash
       - run: python3 experiments/x05_delta.py | tee x05-result.json
         shell: bash
+      - run: python3 experiments/x06_refine.py | tee x06-result.json
+        shell: bash
       - run: python3 -m architect test
         working-directory: research/pca
       - run: python3 -m architect validate architect/profiles/plan-example.json architect/profiles/pca-draft-0-migrated.json
@@ -45,5 +47,6 @@ jobs:
             x03-result.json
             x04-result.json
             x05-result.json
+            x06-result.json
             pca-p01-check.json
             native/build/*.json
