@@ -1,0 +1,702 @@
+{
+  "gate": "X06",
+  "protocol": "experiments/X06_PROTOCOL.md (with Amendment 1)",
+  "commit": "306be230fc025c02fc7030b6cffe3d83a004dcd3",
+  "environment": {
+    "python": "3.14.7 (main, Aug  6 2026, 02:20:11) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+  },
+  "hand_checks": [
+    {
+      "name": "spread-left",
+      "ok": true
+    },
+    {
+      "name": "spread-centre",
+      "ok": true
+    },
+    {
+      "name": "spread-right",
+      "ok": true
+    },
+    {
+      "name": "outside-untouched",
+      "ok": true
+    },
+    {
+      "name": "boundary-keep",
+      "ok": true
+    },
+    {
+      "name": "boundary-leak",
+      "ok": true
+    },
+    {
+      "name": "event-before-step",
+      "ok": true
+    },
+    {
+      "name": "half-two-steps",
+      "ok": true
+    }
+  ],
+  "lemma_checks": {
+    "checks": 2130,
+    "violations": [],
+    "violation_count": 0
+  },
+  "negative_controls": {
+    "results": {
+      "lambda zero": "rejected",
+      "lambda above half": "rejected",
+      "asymmetric": "rejected",
+      "empty window": "rejected",
+      "window out of range": "rejected",
+      "horizon zero": "rejected",
+      "horizon non-integer": "rejected",
+      "negative eps": "rejected",
+      "nan eps": "rejected",
+      "event bad time": "rejected",
+      "event bad cell": "rejected",
+      "event bad amp": "rejected",
+      "gradient observable": "rejected",
+      "max observable": "rejected",
+      "size cap": "rejected",
+      "bool as int": "rejected",
+      "unknown field": "rejected",
+      "float eps=0": "infeasible reported",
+      "B2 heterogeneous": "rejected"
+    },
+    "ok": true,
+    "count": 19
+  },
+  "mutation_power": {
+    "results": {
+      "M1_exit_x1e-3": "detected: exact bound violated",
+      "M2_hit_x1e-3": "detected: exact bound violated",
+      "M3_events_ignored_in_bound": "detected: exact bound violated",
+      "M4_events_dropped_in_baselines": "detected: B0 != oracle",
+      "M5_exit_one_sided_only": "detected: exact bound violated"
+    },
+    "ok": true
+  },
+  "tier_a": {
+    "cases": 17712,
+    "baseline_checks": 16236,
+    "refine_exact_checks": 17712,
+    "refine_float_checks": 11808,
+    "float_infeasible_expected": 5904,
+    "failures": [],
+    "b0_updates": 225288,
+    "b1_updates": 136024,
+    "refine_exact_updates": 400567,
+    "refine_float_updates": 264543,
+    "replays": 0,
+    "replay_updates": 0,
+    "eps0_cases": 5904,
+    "eps0_equal_b1": 5904,
+    "eps0_less_b1": 0,
+    "eps0_more_b1": 0,
+    "rare_near_cases": 0,
+    "rare_near_replayed": 0,
+    "accounting_checks": 11808,
+    "paths_checks": 1968,
+    "input_sha256": "4099c72a05a4d56def1ea260879d0ab87abf4f70c3c91ec2f361cca68d23c2d2",
+    "median_bound_over_error": 38.688711611592474,
+    "ratio_samples": 4419,
+    "share_ratio_ge_10": 0.8599230595157276
+  },
+  "tier_b": {
+    "cases": 768,
+    "baseline_checks": 480,
+    "refine_exact_checks": 768,
+    "refine_float_checks": 576,
+    "float_infeasible_expected": 192,
+    "failures": [],
+    "b0_updates": 1781760,
+    "b1_updates": 809792,
+    "refine_exact_updates": 2628292,
+    "refine_float_updates": 1818500,
+    "replays": 104,
+    "replay_updates": 98280,
+    "eps0_cases": 192,
+    "eps0_equal_b1": 192,
+    "eps0_less_b1": 0,
+    "eps0_more_b1": 0,
+    "rare_near_cases": 144,
+    "rare_near_replayed": 72,
+    "accounting_checks": 384,
+    "paths_checks": 0,
+    "input_sha256": "b1e19213624c50e3a333ef87e2a2c07609e5683f5b2d7e79c080895591c1d0e5",
+    "median_bound_over_error": 68477476.52286042,
+    "ratio_samples": 520,
+    "share_ratio_ge_10": 1.0
+  },
+  "tier_c": {
+    "cases": 20736,
+    "baseline_checks": 19008,
+    "refine_exact_checks": 20736,
+    "refine_float_checks": 13824,
+    "float_infeasible_expected": 6912,
+    "failures": [],
+    "b0_updates": 264384,
+    "b1_updates": 139032,
+    "refine_exact_updates": 300760,
+    "refine_float_updates": 184640,
+    "replays": 9456,
+    "replay_updates": 28928,
+    "eps0_cases": 6912,
+    "eps0_equal_b1": 2404,
+    "eps0_less_b1": 2956,
+    "eps0_more_b1": 1552,
+    "rare_near_cases": 0,
+    "rare_near_replayed": 0,
+    "accounting_checks": 13824,
+    "paths_checks": 0,
+    "input_sha256": "e7814229ca0f6dab14bc087e23da46052bdbd00830e05903e0d661079cb4121e",
+    "median_bound_over_error": 7.148224910941725,
+    "ratio_samples": 2975,
+    "share_ratio_ge_10": 0.36067226890756304
+  },
+  "timing": [
+    {
+      "scenario": "S1_V_H128",
+      "request_sha256": "67636a0352978d56fdd21c08aa272f4beaaf702b48f3471b04650115d85c7e62",
+      "n": 4096,
+      "H": 128,
+      "window": [
+        2044,
+        2051
+      ],
+      "eps": 0.001,
+      "events": "none",
+      "median_ms": {
+        "B0": 50.339389,
+        "B1": 2.290335,
+        "REFINE": 1.639663
+      },
+      "counts": {
+        "B0": {
+          "cell_updates": 524288,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "B1": {
+          "cell_updates": 17280,
+          "setup_reads": 264,
+          "active_max": 262,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "REFINE": {
+          "cell_updates": 10308,
+          "setup_reads": 360,
+          "active_max": 96,
+          "guard_evals": 10,
+          "tail_terms": 10,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0,
+          "rho0": 44,
+          "rho": 44,
+          "B": 0.0004587465410871013
+        }
+      },
+      "verification": {
+        "B0": {
+          "error": 5.525382546528058e-17,
+          "tolerance": 9.006684287279774e-14,
+          "ok": true
+        },
+        "B1": {
+          "error": 5.525382546528058e-17,
+          "tolerance": 9.006684287279774e-14,
+          "ok": true
+        },
+        "REFINE": {
+          "error": 8.180773561148085e-10,
+          "tolerance": 0.0004587465410871013,
+          "ok": true
+        }
+      },
+      "updates_refine_over_b1": 0.5965277777777778,
+      "updates_b0_over_refine": 50.862242918121844,
+      "time_b1_over_refine": 1.396832763805733
+    },
+    {
+      "scenario": "S2_V_H512",
+      "request_sha256": "bc04214cdd65124f9e11a15b7bb395ef479e6cb5dcbf339af90a32191e805fab",
+      "n": 4096,
+      "H": 512,
+      "window": [
+        2044,
+        2051
+      ],
+      "eps": 0.001,
+      "events": "none",
+      "median_ms": {
+        "B0": 196.127367,
+        "B1": 26.02812,
+        "REFINE": 9.117286
+      },
+      "counts": {
+        "B0": {
+          "cell_updates": 2097152,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "B1": {
+          "cell_updates": 265728,
+          "setup_reads": 1032,
+          "active_max": 1030,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "REFINE": {
+          "cell_updates": 87222,
+          "setup_reads": 1218,
+          "active_max": 186,
+          "guard_evals": 12,
+          "tail_terms": 12,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0,
+          "rho0": 89,
+          "rho": 89,
+          "B": 0.0004587465413535548
+        }
+      },
+      "verification": {
+        "B0": {
+          "error": 3.628931919607226e-18,
+          "tolerance": 3.565203687830776e-13,
+          "ok": true
+        },
+        "B1": {
+          "error": 3.628931919607226e-18,
+          "tolerance": 3.565203687830776e-13,
+          "ok": true
+        },
+        "REFINE": {
+          "error": 3.018770787303601e-10,
+          "tolerance": 0.0004587465413535548,
+          "ok": true
+        }
+      },
+      "updates_refine_over_b1": 0.3282378973988439,
+      "updates_b0_over_refine": 24.043842149916305,
+      "time_b1_over_refine": 2.854810082737341
+    },
+    {
+      "scenario": "S3_H_H512_B2",
+      "request_sha256": "f474928b4328fa3a633a390b5af83427beef10dcfb53b01dc8c9afa9c3aa072c",
+      "n": 4096,
+      "H": 512,
+      "window": [
+        2044,
+        2051
+      ],
+      "eps": 0.001,
+      "events": "none",
+      "median_ms": {
+        "B0": 201.934065,
+        "B1": 26.865904,
+        "REFINE": 9.364829,
+        "B2": 0.382258
+      },
+      "counts": {
+        "B0": {
+          "cell_updates": 2097152,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "B1": {
+          "cell_updates": 265728,
+          "setup_reads": 1032,
+          "active_max": 1030,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "REFINE": {
+          "cell_updates": 87222,
+          "setup_reads": 1218,
+          "active_max": 186,
+          "guard_evals": 12,
+          "tail_terms": 12,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0,
+          "rho0": 89,
+          "rho": 89,
+          "B": 0.0004587465413535548
+        },
+        "B2": {
+          "cell_updates": 0,
+          "setup_reads": 0,
+          "active_max": 0,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 802832,
+          "query_ops": 1032
+        }
+      },
+      "verification": {
+        "B0": {
+          "error": 6.214461107822295e-18,
+          "tolerance": 3.565203687830776e-13,
+          "ok": true
+        },
+        "B1": {
+          "error": 6.214461107822295e-18,
+          "tolerance": 3.565203687830776e-13,
+          "ok": true
+        },
+        "REFINE": {
+          "error": 1.3629277803267492e-09,
+          "tolerance": 0.0004587465413535548,
+          "ok": true
+        },
+        "B2": {
+          "error": 3.5418902315621074e-17,
+          "tolerance": 1.625e-09,
+          "ok": true
+        }
+      },
+      "b2_setup_ms_median": 32.679615,
+      "break_even_queries_vs_refine": 4,
+      "updates_refine_over_b1": 0.3282378973988439,
+      "updates_b0_over_refine": 24.043842149916305,
+      "time_b1_over_refine": 2.868808816477055
+    },
+    {
+      "scenario": "S4_V_H512_rare_near",
+      "request_sha256": "27b485076dfb0bc4a270175766da7150666ed1cd17f1ea0f6a8e26b3ff13f11d",
+      "n": 4096,
+      "H": 512,
+      "window": [
+        2044,
+        2051
+      ],
+      "eps": 0.001,
+      "events": "rare_near",
+      "median_ms": {
+        "B0": 201.57813,
+        "B1": 26.801607,
+        "REFINE": 9.316514
+      },
+      "counts": {
+        "B0": {
+          "cell_updates": 2097152,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "B1": {
+          "cell_updates": 265728,
+          "setup_reads": 1032,
+          "active_max": 1030,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "REFINE": {
+          "cell_updates": 87222,
+          "setup_reads": 1218,
+          "active_max": 186,
+          "guard_evals": 13,
+          "tail_terms": 15,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0,
+          "rho0": 89,
+          "rho": 89,
+          "B": 0.00045874711178614487
+        }
+      },
+      "verification": {
+        "B0": {
+          "error": 3.628931919607226e-18,
+          "tolerance": 5.707891104217073e-10,
+          "ok": true
+        },
+        "B1": {
+          "error": 3.628931919607226e-18,
+          "tolerance": 5.707891104217073e-10,
+          "ok": true
+        },
+        "REFINE": {
+          "error": 3.018770787303601e-10,
+          "tolerance": 0.00045874711178614487,
+          "ok": true
+        }
+      },
+      "updates_refine_over_b1": 0.3282378973988439,
+      "updates_b0_over_refine": 24.043842149916305,
+      "time_b1_over_refine": 2.8767849219139263
+    },
+    {
+      "scenario": "S5_dense_control_H128",
+      "request_sha256": "6db16391f1e726f75468339ac672eb464f24400f8f850ed88abff4901d0133af",
+      "n": 4096,
+      "H": 128,
+      "window": [
+        0,
+        4095
+      ],
+      "eps": 0.001,
+      "events": "none",
+      "median_ms": {
+        "B0": 50.59806,
+        "B1": 50.47203,
+        "REFINE": 50.967709
+      },
+      "counts": {
+        "B0": {
+          "cell_updates": 524288,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "B1": {
+          "cell_updates": 524288,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "REFINE": {
+          "cell_updates": 524288,
+          "setup_reads": 8192,
+          "active_max": 4096,
+          "guard_evals": 11,
+          "tail_terms": 11,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0,
+          "rho0": 0,
+          "rho": 0,
+          "B": 6.573908084567687e-13
+        }
+      },
+      "verification": {
+        "B0": {
+          "error": 6.853071858070289e-20,
+          "tolerance": 6.573908084567687e-13,
+          "ok": true
+        },
+        "B1": {
+          "error": 6.853071858070289e-20,
+          "tolerance": 6.573908084567687e-13,
+          "ok": true
+        },
+        "REFINE": {
+          "error": 6.853071858070289e-20,
+          "tolerance": 6.573908084567687e-13,
+          "ok": true
+        }
+      },
+      "updates_refine_over_b1": 1.0,
+      "updates_b0_over_refine": 1.0,
+      "time_b1_over_refine": 0.9902746462470973
+    },
+    {
+      "scenario": "S6_V_H512_rare_adversarial",
+      "request_sha256": "988b441da3d3c99122870eaed6fed8ba9349405d755ae457fb03a11d26b08082",
+      "n": 4096,
+      "H": 512,
+      "window": [
+        2044,
+        2051
+      ],
+      "eps": 0.001,
+      "events": "rare_adv",
+      "median_ms": {
+        "B0": 200.749307,
+        "B1": 26.538169,
+        "REFINE": 14.957541
+      },
+      "counts": {
+        "B0": {
+          "cell_updates": 2097152,
+          "setup_reads": 4096,
+          "active_max": 4096,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "B1": {
+          "cell_updates": 265728,
+          "setup_reads": 1032,
+          "active_max": 1030,
+          "guard_evals": 0,
+          "tail_terms": 0,
+          "replays": 0,
+          "replay_updates": 0,
+          "setup_ops": 0,
+          "query_ops": 0
+        },
+        "REFINE": {
+          "cell_updates": 142464,
+          "setup_reads": 1482,
+          "active_max": 264,
+          "guard_evals": 23,
+          "tail_terms": 35,
+          "replays": 1,
+          "replay_updates": 23808,
+          "setup_ops": 0,
+          "query_ops": 0,
+          "rho0": 89,
+          "rho": 128,
+          "B": 0.0007782699984825134
+        }
+      },
+      "verification": {
+        "B0": {
+          "error": 3.627184388640059e-18,
+          "tolerance": 5.70432946573293e-07,
+          "ok": true
+        },
+        "B1": {
+          "error": 3.627184388640059e-18,
+          "tolerance": 5.70432946573293e-07,
+          "ok": true
+        },
+        "REFINE": {
+          "error": 2.2393667751012047e-17,
+          "tolerance": 0.0007782699984825134,
+          "ok": true
+        }
+      },
+      "updates_refine_over_b1": 0.5361271676300579,
+      "updates_b0_over_refine": 14.720575022461816,
+      "time_b1_over_refine": 1.774233411762
+    }
+  ],
+  "predictions": {
+    "1_zero_violations_and_baselines_equal_oracle": true,
+    "2_median_bound_over_error_ge_10": {
+      "tier_a": 38.688711611592474,
+      "tier_b": 68477476.52286042,
+      "tier_c": 7.148224910941725,
+      "holds": true
+    },
+    "3_updates_refine_le_half_b1_and_b0_ge_5x": {
+      "refine_over_b1": 0.3282378973988439,
+      "b0_over_refine": 24.043842149916305,
+      "holds": true
+    },
+    "4_time_b1_over_refine_ge_2": {
+      "value": 2.854810082737341,
+      "holds": true
+    },
+    "5_b2_per_query_faster_single_query_refine_faster_breakeven_le_40": {
+      "per_query_b2_ms": 0.382258,
+      "per_query_refine_ms": 9.364829,
+      "single_query_b2_ms": 33.061873,
+      "break_even": 4,
+      "holds": true
+    },
+    "6_rare_near_replay_ge_90pct_and_cheaper_than_b1_in_half": {
+      "tier_b_rare_near_cases": 144,
+      "replayed": 72,
+      "share": 0.5,
+      "s4_refine_cheaper_than_b1": true,
+      "s6_replays": 1,
+      "s6_refine_over_b1_updates": 0.5361271676300579,
+      "s6_replay_updates": 23808,
+      "holds": false
+    },
+    "7_eps0_equals_b1_and_dense_control_equal": {
+      "tier_a": [
+        5904,
+        5904
+      ],
+      "tier_b": [
+        192,
+        192
+      ],
+      "tier_c": [
+        2404,
+        6912
+      ],
+      "tier_c_less_more": [
+        2956,
+        1552
+      ],
+      "holds_on_data_tiers_a_b": true,
+      "dense_updates_equal": true,
+      "holds": false
+    }
+  },
+  "acceptance": {
+    "hand_checks": true,
+    "oracle_matches_path_enumeration": true,
+    "tier_a_cases": 17712,
+    "tier_b_cases": 768,
+    "tier_c_cases": 20736,
+    "counts_match_protocol": true,
+    "lemma_ok": true,
+    "negative_controls_ok": true,
+    "mutants_detected": true,
+    "no_bound_violations": true,
+    "timing_verification_ok": true,
+    "pass": true
+  }
+}
