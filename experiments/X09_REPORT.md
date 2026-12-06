@@ -39,3 +39,9 @@ Arithmetic is modular uint32, not floating point. Engine setup is charged 6 cycl
 X09 accepted on criteria A-D, with the weaker evidence quality stated above. Core roadmap 10/12 (83.3%).
 Next X10: frozen cross-domain benchmark suite; freeze the manifest, strong baselines and measurement platform first, and include a
 Harvard / pipelined-bus conventional baseline so that H1-H5 are not decided by instruction fetch alone.
+
+## Erratum (added 2026-12-06 during X10, before merge of X10)
+The "Analysis" section said a conventional core with a free instruction memory "would close most of the gap" and that this was not run.
+It was run in X10 (`tb_x09 --harvard`, zero-wait instruction port, same 500 matrices): Pico fast needs 1,264,556 cycles (engine 187,028, ratio 6.76x)
+and Pico small 2,116,619 (11.32x). Removing instruction-fetch waits therefore explains about 19% of the Pico fast cycle count, not most of the gap;
+the rest is multi-cycle instruction execution of a small non-pipelined core. The bus-bound argument for the engine itself is unchanged.

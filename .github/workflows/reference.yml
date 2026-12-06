@@ -36,6 +36,10 @@ jobs:
         shell: bash
       - run: python3 experiments/x09_trace.py | tee x09-trace.json
         shell: bash
+      - run: gcc -O2 -o x10_baseline experiments/x10_baseline.c && python3 experiments/x10_suite.py ./x10_baseline | tee x10-result.json
+        shell: bash
+      - run: bash experiments/x10_mutants.sh | tee x10-mutants.txt
+        shell: bash
       - run: python3 -m architect test
         working-directory: research/pca
       - run: python3 -m architect validate architect/profiles/plan-example.json architect/profiles/pca-draft-0-migrated.json
@@ -54,6 +58,8 @@ jobs:
             x06-result.json
             x07-result.json
             x09-trace.json
+            x10-result.json
+            x10-mutants.txt
             pca-p01-check.json
             native/build/*.json
   rtl:
@@ -82,6 +88,8 @@ jobs:
         shell: bash
       - run: cd rtl && bash mutation_x09.sh | tee ../x09-mutants.txt
         shell: bash
+      - run: ./rtl/build/x09/tb_x09 --harvard | tee x10-harvard.json
+        shell: bash
       - run: |
           make -C rtl x09-synth
           for f in gre pico_fast pico_small; do echo "== $f"; cat rtl/build/synth_$f.txt; done | tee x09-synth-stat.txt
@@ -95,6 +103,7 @@ jobs:
             x08-synth-stat.txt
             x09-bench.json
             x09-mutants.txt
+            x10-harvard.json
             x09-synth-stat.txt
             oss-cad-suite.sha256
             rtl/rel_core_prove/status*

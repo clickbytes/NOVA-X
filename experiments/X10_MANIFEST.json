@@ -1,0 +1,284 @@
+{
+ "frozen": "2026-12-06",
+ "urf0_ops": [
+  "gather",
+  "csr",
+  "dense",
+  "affine",
+  "add",
+  "sub",
+  "mul",
+  "and",
+  "or",
+  "not",
+  "eq",
+  "lt",
+  "lit",
+  "sum_reduce",
+  "or_reduce"
+ ],
+ "rule": "A category is expressible iff every required op is in urf0_ops. Category coverage counts only expressible categories whose every required case passes.",
+ "categories": [
+  {
+   "id": "C01",
+   "name": "BFS reachability",
+   "required_ops": [
+    "gather",
+    "csr",
+    "or",
+    "or_reduce"
+   ],
+   "required_cases": "small random digraphs; scalable n=1000,4000; held-out path and star graphs"
+  },
+  {
+   "id": "C02",
+   "name": "Graph join (triangle count)",
+   "required_ops": [
+    "gather",
+    "dense",
+    "mul",
+    "add",
+    "sum_reduce"
+   ],
+   "required_cases": "small random; scalable n=24,40; held-out complete and bipartite graphs"
+  },
+  {
+   "id": "C03",
+   "name": "Constraint propagation (implication closure with conflict test)",
+   "required_ops": [
+    "gather",
+    "csr",
+    "and",
+    "or",
+    "not",
+    "or_reduce"
+   ],
+   "required_cases": "small random; scalable n=1000,4000; held-out chain and cyclic implications"
+  },
+  {
+   "id": "C04",
+   "name": "Discrete event queue",
+   "required_ops": [
+    "priority_queue",
+    "dynamic_structure"
+   ],
+   "required_cases": "event simulation with dynamic insertion"
+  },
+  {
+   "id": "C05",
+   "name": "Two-body / spring network",
+   "required_ops": [
+    "gather",
+    "csr",
+    "sub",
+    "mul",
+    "add",
+    "lit",
+    "sum_reduce"
+   ],
+   "required_cases": "two-body hand value; chain; scalable ring n=2000; held-out random spring network"
+  },
+  {
+   "id": "C06",
+   "name": "Lennard-Jones neighbor force",
+   "required_ops": [
+    "div",
+    "pow",
+    "host_neighbor_list",
+    "gather"
+   ],
+   "required_cases": "cutoff LJ with neighbor list"
+  },
+  {
+   "id": "C07",
+   "name": "Reactive bond update",
+   "required_ops": [
+    "dynamic_structure",
+    "select"
+   ],
+   "required_cases": "bond breaking/forming"
+  },
+  {
+   "id": "C08",
+   "name": "Reaction-network SSA",
+   "required_ops": [
+    "rng",
+    "select",
+    "exp"
+   ],
+   "required_cases": "Gillespie direct method"
+  },
+  {
+   "id": "C09",
+   "name": "Biomolecular bonded forces",
+   "required_ops": [
+    "sqrt",
+    "trig",
+    "gather",
+    "csr"
+   ],
+   "required_cases": "bond, angle and torsion terms"
+  },
+  {
+   "id": "C10",
+   "name": "Crystal defect relaxation",
+   "required_ops": [
+    "sqrt",
+    "select",
+    "dynamic_structure"
+   ],
+   "required_cases": "vacancy relaxation with cutoff"
+  },
+  {
+   "id": "C11",
+   "name": "Spin Monte Carlo",
+   "required_ops": [
+    "rng",
+    "select",
+    "exp"
+   ],
+   "required_cases": "Metropolis lattice sweep"
+  },
+  {
+   "id": "C12",
+   "name": "PIC deposit/gather",
+   "required_ops": [
+    "host_binning",
+    "scatter",
+    "gather"
+   ],
+   "required_cases": "particle-to-grid deposit and field gather"
+  },
+  {
+   "id": "C13",
+   "name": "Particle transport",
+   "required_ops": [
+    "rng",
+    "select",
+    "exp"
+   ],
+   "required_cases": "Monte Carlo slab transport"
+  },
+  {
+   "id": "C14",
+   "name": "Sparse nuclear basis (sparse Hamiltonian apply)",
+   "required_ops": [
+    "gather",
+    "csr",
+    "mul",
+    "add",
+    "sum_reduce"
+   ],
+   "required_cases": "small random; scalable n=2000 nnz~10000 and 5000; held-out banded and block-diagonal"
+  },
+  {
+   "id": "C15",
+   "name": "Lattice QCD stencil",
+   "required_ops": [
+    "complex",
+    "gather",
+    "dense"
+   ],
+   "required_cases": "SU(3) link multiplication stencil"
+  },
+  {
+   "id": "C16",
+   "name": "Atomic basis integral/solver",
+   "required_ops": [
+    "exp",
+    "sqrt",
+    "div",
+    "eigensolver"
+   ],
+   "required_cases": "Gaussian basis integrals and SCF step"
+  },
+  {
+   "id": "C17",
+   "name": "Small quantum Hamiltonian",
+   "required_ops": [
+    "complex",
+    "gather",
+    "dense"
+   ],
+   "required_cases": "complex Hamiltonian time step"
+  },
+  {
+   "id": "C18",
+   "name": "FDTD 1D (Yee leapfrog)",
+   "required_ops": [
+    "gather",
+    "affine",
+    "sub",
+    "mul",
+    "add",
+    "sum_reduce"
+   ],
+   "required_cases": "small N=16; scalable N=1000,2000; held-out odd length with off-centre pulse"
+  },
+  {
+   "id": "C19",
+   "name": "CFD stencil / adaptive mesh",
+   "required_ops": [
+    "gather",
+    "affine",
+    "dynamic_structure"
+   ],
+   "required_cases": "advection-diffusion with mesh refinement"
+  },
+  {
+   "id": "C20",
+   "name": "Barnes-Hut",
+   "required_ops": [
+    "tree",
+    "div",
+    "sqrt"
+   ],
+   "required_cases": "hierarchical force approximation"
+  },
+  {
+   "id": "C21",
+   "name": "Coupled coarse/fine model",
+   "required_ops": [
+    "dynamic_structure",
+    "gather",
+    "select"
+   ],
+   "required_cases": "two-scale coupling with adaptive switching"
+  },
+  {
+   "id": "C22",
+   "name": "GNN layer aggregation",
+   "required_ops": [
+    "gather",
+    "csr",
+    "mul",
+    "add",
+    "select"
+   ],
+   "required_cases": "aggregate, linear transform, ReLU"
+  },
+  {
+   "id": "C23",
+   "name": "GEMM and FFT (both required)",
+   "required_ops": [
+    "gather",
+    "dense",
+    "mul",
+    "add",
+    "complex",
+    "trig"
+   ],
+   "required_cases": "GEMM case and FFT case; category passes only if both pass"
+  },
+  {
+   "id": "C24",
+   "name": "General control / desktop-like workload",
+   "required_ops": [
+    "select",
+    "dynamic_structure",
+    "host_io"
+   ],
+   "required_cases": "branchy irregular program"
+  }
+ ]
+}
