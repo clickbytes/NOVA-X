@@ -1,0 +1,14 @@
+{
+  "gate": "X08",
+  "programs": 220000,
+  "campaign_programs": 20000,
+  "campaign_comparisons": 300874,
+  "campaign_divergences": 0,
+  "extended_programs": 200000,
+  "extended_comparisons": 881881,
+  "comparisons": 1182755,
+  "divergences": 0,
+  "terminal": {"running": 0, "halted": 85495, "exhausted": 15670, "failed": 118835},
+  "error_counts": {"budget": 24000, "oom": 2043, "null_source": 48541, "bad_entity": 38438, "bad_opcode": 5813},
+  "first_divergence": ""
+}

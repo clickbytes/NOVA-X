@@ -67,7 +67,7 @@ jobs:
           verilator --version
           yosys -V
           sby --help | head -1
-      - run: make -C rtl diff | sed -n '/^{/,$p' | tee x08-diff.json
+      - run: make -C rtl diff | sed -n '/^{/,/^}/p' | tee x08-diff.json
         shell: bash
       - run: cd rtl && bash mutation_check.sh | tee ../x08-mutants.txt
         shell: bash
