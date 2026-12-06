@@ -1,0 +1,22 @@
+{
+  "protocol": "X04",
+  "counts": {
+    "bfs": 1536,
+    "gemm": 256,
+    "stencil": 64,
+    "pair_force": 64,
+    "checks": 9536,
+    "negative": 11,
+    "extra": 3
+  },
+  "operations": {
+    "tuples": 51524,
+    "loads": 68484,
+    "primitive_ops": 22402,
+    "reductions": 51524,
+    "output_writes": 18694
+  },
+  "csr_construction_cells": 7400,
+  "seed": 20261206,
+  "limits": "Four bounded kernel families, not four validated application categories. Host builds descriptors and drives loops; no hidden callbacks. No timing or hardware claim. Index bounds checked on visited tuples; unused maps need not refer to an existing element."
+}
