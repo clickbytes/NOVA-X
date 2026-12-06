@@ -61,6 +61,6 @@ The upstream report records 20,000 generated programs and 300,874 state comparis
 
 ## Current status
 
-X00–X02 accepted: 3/12 roadmap gates (25%). The finite REL-QUOTIENT prototype passed exhaustive correctness tests, but was slower than the direct interpreter. See [X02 report](experiments/X02_REPORT.md). URF, RESOLVE and hardware are not implemented. Next X03: exact center-of-mass reduction. No new physical or hardware performance claims.
+X00–X03 accepted: 4/12 roadmap gates (33.3%). Finite REL-QUOTIENT correctness passed, but timing was negative ([X02](experiments/X02_REPORT.md)). Exact discrete center-of-mass reduction passed positive and negative controls ([X03](experiments/X03_REPORT.md)). URF, RESOLVE and hardware are not implemented. Next X04: typed URF reference interpreter. No new physical or hardware performance claims.
 
 Code MIT; documentation CC BY 4.0, with inherited notices preserved in [LICENSES](LICENSES/). No release tag is implied by this bootstrap.
