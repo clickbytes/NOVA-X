@@ -1,0 +1,33 @@
+{
+  "schema": "pca-architect-0.1",
+  "name": "NOVA-X Architect plan example (completed)",
+  "status": "illustrative input; not a verified hardware design",
+  "provenance": [
+    "Translated from the YAML sketch in the Architect proposal, 2026-12-06; see plan-example-as-given.json for the literal translation and why it is rejected.",
+    "memory.total_capacity_mib 256 -> physical.memory.capacity_bytes 268435456; logical_block_bytes and metadata_bytes -> configurable.memory.",
+    "Added so the manifest is complete: fabric endpoints 25 as a 5x5 mesh (16 banks + 4 scalar cores = 20 attachments), descriptor_bits 56 (DC-0), payload 240 MiB.",
+    "runtime.adaptive_granularity moved to configurable.memory and provisioned: 1-16 KiB range, 11796480 B descriptor reservation (finest table plus next-coarser table co-resident during a split).",
+    "runtime.delta/quotient true -> dynamic.modes; refine false -> installed but not selected."
+  ],
+  "physical": {
+    "compute": {"scalar_cores": 4, "vector_lanes": 16, "relational_engines": 8, "precision_bits": [8, 16, 32, 64]},
+    "memory": {"capacity_bytes": 268435456, "banks": 16, "engines_per_bank": 2},
+    "microcode": {"instruction_bits": 32, "program_store_bytes": 4096, "registers": 8, "event_queue_depth": 64},
+    "fabric": {"topology": "mesh", "endpoints": 25, "dimensions": [5, 5], "link_width_bits": 64},
+    "runtime_modes": ["full", "delta", "quotient", "refine"]
+  },
+  "configurable": {
+    "memory": {
+      "payload_bytes": 251658240,
+      "logical_block_bytes": 4096,
+      "metadata_bytes_per_block": 32,
+      "descriptor_bits": 56,
+      "metadata_placement": "bank-local",
+      "adaptive_granularity": true,
+      "adaptive_min_block_bytes": 1024,
+      "adaptive_max_block_bytes": 16384,
+      "metadata_reserved_bytes": 11796480
+    }
+  },
+  "dynamic": {"modes": ["full", "delta", "quotient"], "active_engines_per_bank": 2, "enabled_vector_lanes": 16, "precision_bits": [32, 64]}
+}

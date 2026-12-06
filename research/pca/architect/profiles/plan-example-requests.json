@@ -1,0 +1,30 @@
+{
+  "schema": "pca-architect-0.1",
+  "name": "Plan example with runtime requests",
+  "status": "validator demonstration; requests are evaluated in order against the accepted state",
+  "provenance": ["Same machine as plan-example.json except: refine is not installed, and the 7864320 B reservation holds the finest descriptor table but not a split into it."],
+  "physical": {
+    "compute": {"scalar_cores": 4, "vector_lanes": 16, "relational_engines": 8, "precision_bits": [8, 16, 32, 64]},
+    "memory": {"capacity_bytes": 268435456, "banks": 16, "engines_per_bank": 2},
+    "microcode": {"instruction_bits": 32, "program_store_bytes": 4096, "registers": 8, "event_queue_depth": 64},
+    "fabric": {"topology": "mesh", "endpoints": 25, "dimensions": [5, 5], "link_width_bits": 64},
+    "runtime_modes": ["full", "delta", "quotient"]
+  },
+  "configurable": {
+    "memory": {
+      "payload_bytes": 251658240, "logical_block_bytes": 4096, "metadata_bytes_per_block": 32, "descriptor_bits": 56,
+      "adaptive_granularity": true, "adaptive_min_block_bytes": 1024, "adaptive_max_block_bytes": 16384, "metadata_reserved_bytes": 7864320
+    }
+  },
+  "dynamic": {"modes": ["full", "delta"], "active_engines_per_bank": 1},
+  "requests": [
+    {"op": "set", "path": "dynamic.active_engines_per_bank", "value": 2, "at": "immediate"},
+    {"op": "set", "path": "dynamic.active_engines_per_bank", "value": 8, "at": "immediate"},
+    {"op": "set", "path": "physical.compute.vector_lanes", "value": 64, "at": "epoch_boundary"},
+    {"op": "set", "path": "dynamic.modes", "value": ["full", "refine"], "at": "immediate"},
+    {"op": "set", "path": "configurable.memory.logical_block_bytes", "value": 2048, "at": "immediate"},
+    {"op": "set", "path": "configurable.memory.logical_block_bytes", "value": 2048, "at": "epoch_boundary"},
+    {"op": "set", "path": "configurable.memory.logical_block_bytes", "value": 1024, "at": "epoch_boundary"},
+    {"op": "set", "path": "configurable.memory.metadata_bytes_per_block", "value": 16, "at": "epoch_boundary"}
+  ]
+}
