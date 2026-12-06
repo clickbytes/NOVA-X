@@ -5,7 +5,7 @@ SBY ?= sby
 CC ?= cc
 BUILD := build
 
-.PHONY: diff synth formal clean x09 x09-synth
+.PHONY: diff synth formal clean x09 x09-harvard x09-synth
 diff:
 	mkdir -p $(BUILD)
 	$(CC) -O2 -std=c17 -c -o $(BUILD)/rel_vm.o ../native/rel_vm.c
@@ -28,6 +28,9 @@ x09:
 	python3 asm_rv32.py tb/spmv_rv32.h
 	$(VERILATOR) --cc --exe --build -O2 -Wno-fatal --Mdir $(BUILD)/x09 -CFLAGS "-std=gnu++17 -Itb" gre.v third_party/picorv32.v x09_top.v tb/tb_x09.cpp --top-module x09_top -o tb_x09
 	./$(BUILD)/x09/tb_x09
+
+x09-harvard: x09
+	./$(BUILD)/x09/tb_x09 --harvard
 
 x09-synth:
 	mkdir -p $(BUILD)

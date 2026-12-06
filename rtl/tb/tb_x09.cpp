@@ -68,6 +68,7 @@ static Layout image(const Csr &m, std::vector<uint32_t> &mem) {
 struct Bus { bool ready = false; uint32_t rdata = 0; };
 struct Res { uint64_t cycles = 0, transfers = 0, fetches = 0; bool finished = false, correct = false; };
 // kind 0 = engine, 1 = pico fast, 2 = pico small
+static bool g_harvard = false; // zero-wait instruction port for the PicoRV32 configurations (X10 sensitivity)
 static Res run(Vx09_top &t, int kind, const Csr &m, const std::vector<uint32_t> &img, const Layout &L, const std::vector<uint32_t> &want) {
     std::vector<uint32_t> mem = img; Bus bus; Res r;
     t.clk = 0; t.rst_n = 0; t.gre_start = 0; t.g_ready = t.f_ready = t.s_ready = 0; t.g_rdata = t.f_rdata = t.s_rdata = 0;
@@ -85,7 +86,9 @@ static Res run(Vx09_top &t, int kind, const Csr &m, const std::vector<uint32_t> 
         wr = wstrb != 0;
         if (fin) { r.finished = true; break; }
         // memory model: ready one cycle after valid; one transfer per ready pulse
-        bool nready = valid && !bus.ready; uint32_t nrdata = bus.rdata;
+        bool instant = g_harvard && kind > 0 && valid && instr && !bus.ready;
+        if (instant) { uint32_t w = (addr >> 2) & (MEMW - 1); if (kind == 1) { t.f_ready = 1; t.f_rdata = mem[w]; } else { t.s_ready = 1; t.s_rdata = mem[w]; } t.eval(); r.transfers++; r.fetches++; }
+        bool nready = valid && !bus.ready && !instant; uint32_t nrdata = bus.rdata;
         if (valid && bus.ready) { r.transfers++; if (instr) r.fetches++; }
         if (nready) { uint32_t w = (addr >> 2) & (MEMW - 1); nrdata = mem[w]; }
         if (valid && bus.ready && wr) { uint32_t w = (addr >> 2) & (MEMW - 1); for (int b = 0; b < 4; b++) if (wstrb & (1u << b)) mem[w] = (mem[w] & ~(0xFFu << (8 * b))) | (wdata & (0xFFu << (8 * b))); }
@@ -100,7 +103,7 @@ static Res run(Vx09_top &t, int kind, const Csr &m, const std::vector<uint32_t> 
 }
 
 int main(int argc, char **argv) {
-    int per_family = 100; for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--per-family") && i + 1 < argc) per_family = atoi(argv[++i]);
+    int per_family = 100; for (int i = 1; i < argc; i++) { if (!strcmp(argv[i], "--per-family") && i + 1 < argc) per_family = atoi(argv[++i]); if (!strcmp(argv[i], "--harvard")) g_harvard = true; }
     Vx09_top t; uint64_t rng = 20261206ull ^ 0x09; std::vector<uint32_t> mem(MEMW);
     uint64_t cyc[NFAM][3] = {}, trn[NFAM][3] = {}, fet[NFAM][3] = {}, nnz[NFAM] = {}, rowsum[NFAM] = {}, mats[NFAM] = {}; uint64_t bad[3] = {}, unfinished[3] = {};
     uint64_t min_ratio_f = ~0ull, max_ratio_f_num = 0; double minr = 1e9, maxr = 0; char first_bad[96] = "";
@@ -116,8 +119,8 @@ int main(int argc, char **argv) {
         nnz[f] += m.col.size(); rowsum[f] += m.rows; mats[f]++;
     }
     (void)min_ratio_f; (void)max_ratio_f_num;
-    printf("{\n  \"gate\": \"X09\",\n  \"matrices_per_family\": %d,\n  \"wrong_results\": {\"gre\": %llu, \"pico_fast\": %llu, \"pico_small\": %llu},\n  \"unfinished\": {\"gre\": %llu, \"pico_fast\": %llu, \"pico_small\": %llu},\n",
-           per_family, (unsigned long long)bad[0], (unsigned long long)bad[1], (unsigned long long)bad[2], (unsigned long long)unfinished[0], (unsigned long long)unfinished[1], (unsigned long long)unfinished[2]);
+    printf("{\n  \"gate\": \"X09\",\n  \"instruction_port\": \"%s\",\n  \"matrices_per_family\": %d,\n  \"wrong_results\": {\"gre\": %llu, \"pico_fast\": %llu, \"pico_small\": %llu},\n  \"unfinished\": {\"gre\": %llu, \"pico_fast\": %llu, \"pico_small\": %llu},\n",
+           g_harvard ? "zero-wait separate" : "shared bus", per_family, (unsigned long long)bad[0], (unsigned long long)bad[1], (unsigned long long)bad[2], (unsigned long long)unfinished[0], (unsigned long long)unfinished[1], (unsigned long long)unfinished[2]);
     printf("  \"per_matrix_ratio_pico_fast_over_gre\": {\"min\": %.3f, \"max\": %.3f},\n  \"families\": {\n", minr, maxr);
     uint64_t tc[3] = {}, tn = 0;
     for (int f = 0; f < NFAM; f++) {
