@@ -1,0 +1,564 @@
+{
+  "protocol": "X05",
+  "graph_cases": 9216,
+  "graph_cells": 82944,
+  "event_cases": 8192,
+  "negative_rejected": 5,
+  "graph": {
+    "local": {
+      "full": {
+        "setup_ns": [
+          450578,
+          402648,
+          401887,
+          392589,
+          395955
+        ],
+        "updates_ns": [
+          24824971,
+          24095188,
+          24278674,
+          24358824,
+          24250451
+        ],
+        "setup_counts": {
+          "visits": 1088,
+          "edge_scans": 960
+        },
+        "update_counts": {
+          "affected_sources": 8192,
+          "visits": 67584,
+          "edge_scans": 59392
+        },
+        "storage_entries": 1088,
+        "median_setup_ns": 401887,
+        "median_updates_ns": 24278674
+      },
+      "affected": {
+        "setup_ns": [
+          444456,
+          408359,
+          395715,
+          394803,
+          404682
+        ],
+        "updates_ns": [
+          1897371,
+          1891670,
+          1906188,
+          1882233,
+          1911277
+        ],
+        "setup_counts": {
+          "visits": 1088,
+          "edge_scans": 960
+        },
+        "update_counts": {
+          "index_reads": 8192,
+          "affected_sources": 512,
+          "visits": 4352,
+          "edge_scans": 3840
+        },
+        "storage_entries": 1088,
+        "median_setup_ns": 404682,
+        "median_updates_ns": 1897371,
+        "break_even_updates_vs_full": 1
+      },
+      "delta": {
+        "setup_ns": [
+          605329,
+          553031,
+          557720,
+          538063,
+          528124
+        ],
+        "updates_ns": [
+          2544579,
+          2510675,
+          2532436,
+          2512419,
+          2585046
+        ],
+        "setup_counts": {
+          "visits": 1088,
+          "edge_scans": 960,
+          "index_memberships": 1088
+        },
+        "update_counts": {
+          "index_reads": 512,
+          "affected_sources": 512,
+          "visits": 4352,
+          "edge_scans": 3840,
+          "index_changes": 4096,
+          "index_diff_inputs": 8704
+        },
+        "storage_entries": 2176,
+        "median_setup_ns": 553031,
+        "median_updates_ns": 2532436,
+        "break_even_updates_vs_full": 1
+      }
+    },
+    "chain": {
+      "full": {
+        "setup_ns": [
+          2652482,
+          2811471,
+          2770484,
+          2766296,
+          2813194
+        ],
+        "updates_ns": [
+          152390157,
+          163676133,
+          147169187,
+          164819134,
+          168815255
+        ],
+        "setup_counts": {
+          "visits": 8256,
+          "edge_scans": 8128
+        },
+        "update_counts": {
+          "affected_sources": 8192,
+          "visits": 497664,
+          "edge_scans": 489472
+        },
+        "storage_entries": 8256,
+        "median_setup_ns": 2770484,
+        "median_updates_ns": 163676133
+      },
+      "affected": {
+        "setup_ns": [
+          2668402,
+          2502780,
+          2761507,
+          2626403,
+          2799909
+        ],
+        "updates_ns": [
+          9739951,
+          9933996,
+          11239032,
+          10966749,
+          11255503
+        ],
+        "setup_counts": {
+          "visits": 8256,
+          "edge_scans": 8128
+        },
+        "update_counts": {
+          "index_reads": 8192,
+          "affected_sources": 512,
+          "visits": 33024,
+          "edge_scans": 32512
+        },
+        "storage_entries": 8256,
+        "median_setup_ns": 2668402,
+        "median_updates_ns": 10966749,
+        "break_even_updates_vs_full": 0
+      },
+      "delta": {
+        "setup_ns": [
+          3658295,
+          3472786,
+          3975272,
+          3921831,
+          3731943
+        ],
+        "updates_ns": [
+          20066706,
+          20336163,
+          21331877,
+          21567481,
+          21627213
+        ],
+        "setup_counts": {
+          "visits": 8256,
+          "edge_scans": 8128,
+          "index_memberships": 8256
+        },
+        "update_counts": {
+          "index_reads": 512,
+          "affected_sources": 512,
+          "visits": 33024,
+          "edge_scans": 32512,
+          "index_changes": 61440,
+          "index_diff_inputs": 66048
+        },
+        "storage_entries": 16512,
+        "median_setup_ns": 3731943,
+        "median_updates_ns": 21331877,
+        "break_even_updates_vs_full": 1
+      }
+    },
+    "cycle": {
+      "full": {
+        "setup_ns": [
+          5575072,
+          5741956,
+          5716249,
+          5918579,
+          5514509
+        ],
+        "updates_ns": [
+          257432095,
+          263030902,
+          265425057,
+          265667684,
+          263264651
+        ],
+        "setup_counts": {
+          "visits": 16384,
+          "edge_scans": 16384
+        },
+        "update_counts": {
+          "affected_sources": 8192,
+          "visits": 788480,
+          "edge_scans": 784384
+        },
+        "storage_entries": 16384,
+        "median_setup_ns": 5716249,
+        "median_updates_ns": 263264651
+      },
+      "affected": {
+        "setup_ns": [
+          5748730,
+          5335732,
+          5998189,
+          5739863,
+          5599879
+        ],
+        "updates_ns": [
+          254746030,
+          237614608,
+          266289635,
+          263319064,
+          267292602
+        ],
+        "setup_counts": {
+          "visits": 16384,
+          "edge_scans": 16384
+        },
+        "update_counts": {
+          "index_reads": 8192,
+          "affected_sources": 8192,
+          "visits": 788480,
+          "edge_scans": 784384
+        },
+        "storage_entries": 16384,
+        "median_setup_ns": 5739863,
+        "median_updates_ns": 263319064,
+        "break_even_updates_vs_full": null
+      },
+      "delta": {
+        "setup_ns": [
+          8199251,
+          8010496,
+          8358010,
+          8208859,
+          8211855
+        ],
+        "updates_ns": [
+          351345984,
+          350556618,
+          354964975,
+          355297179,
+          349670710
+        ],
+        "setup_counts": {
+          "visits": 16384,
+          "edge_scans": 16384,
+          "index_memberships": 16384
+        },
+        "update_counts": {
+          "index_reads": 8192,
+          "affected_sources": 8192,
+          "visits": 788480,
+          "edge_scans": 784384,
+          "index_changes": 520192,
+          "index_diff_inputs": 1576960
+        },
+        "storage_entries": 32768,
+        "median_setup_ns": 8208859,
+        "median_updates_ns": 351345984,
+        "break_even_updates_vs_full": null
+      }
+    }
+  },
+  "event": {
+    "local": {
+      "full": {
+        "setup_ns": [
+          64311,
+          63709,
+          61666,
+          61366,
+          62918
+        ],
+        "updates_ns": [
+          2378466,
+          2361756,
+          2374279,
+          2374548,
+          2376302
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 120,
+          "reverse_entries": 0
+        },
+        "update_counts": {
+          "nodes": 8192,
+          "incoming": 7680
+        },
+        "storage_entries": 376,
+        "median_setup_ns": 62918,
+        "median_updates_ns": 2374548
+      },
+      "arithmetic": {
+        "setup_ns": [
+          77696,
+          77616,
+          74430,
+          72467,
+          74280
+        ],
+        "updates_ns": [
+          1288646,
+          1308162,
+          1301099,
+          1297692,
+          1302030
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 120,
+          "reverse_entries": 120
+        },
+        "update_counts": {
+          "scan_nodes": 8192,
+          "nodes": 1024,
+          "propagation_edges": 960
+        },
+        "storage_entries": 496,
+        "median_setup_ns": 74430,
+        "median_updates_ns": 1301099,
+        "break_even_updates_vs_full": 1
+      },
+      "delta": {
+        "setup_ns": [
+          78518,
+          75472,
+          73558,
+          76544,
+          74551
+        ],
+        "updates_ns": [
+          986676,
+          1067158,
+          980375,
+          976087,
+          985525
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 120,
+          "reverse_entries": 120
+        },
+        "update_counts": {
+          "queue_insertions": 1024,
+          "nodes": 1024,
+          "incoming": 960,
+          "propagation_edges": 960
+        },
+        "storage_entries": 496,
+        "median_setup_ns": 75472,
+        "median_updates_ns": 985525,
+        "break_even_updates_vs_full": 1
+      }
+    },
+    "chain": {
+      "full": {
+        "setup_ns": [
+          60794,
+          63600,
+          67647,
+          62046,
+          64711
+        ],
+        "updates_ns": [
+          2352657,
+          2343009,
+          2340375,
+          2358579,
+          2332369
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 127,
+          "reverse_entries": 0
+        },
+        "update_counts": {
+          "nodes": 8192,
+          "incoming": 8128
+        },
+        "storage_entries": 383,
+        "median_setup_ns": 63600,
+        "median_updates_ns": 2343009
+      },
+      "arithmetic": {
+        "setup_ns": [
+          83848,
+          77556,
+          74280,
+          77907,
+          80742
+        ],
+        "updates_ns": [
+          3625924,
+          3624372,
+          3606728,
+          3664817,
+          3602992
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 127,
+          "reverse_entries": 127
+        },
+        "update_counts": {
+          "scan_nodes": 8192,
+          "nodes": 8192,
+          "propagation_edges": 8128
+        },
+        "storage_entries": 510,
+        "median_setup_ns": 77907,
+        "median_updates_ns": 3624372,
+        "break_even_updates_vs_full": null
+      },
+      "delta": {
+        "setup_ns": [
+          77205,
+          74791,
+          76343,
+          80111,
+          75772
+        ],
+        "updates_ns": [
+          7749725,
+          7781365,
+          7933522,
+          7735669,
+          7776966
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 127,
+          "reverse_entries": 127
+        },
+        "update_counts": {
+          "queue_insertions": 8192,
+          "nodes": 8192,
+          "incoming": 8128,
+          "propagation_edges": 8128
+        },
+        "storage_entries": 510,
+        "median_setup_ns": 76343,
+        "median_updates_ns": 7776966,
+        "break_even_updates_vs_full": null
+      }
+    },
+    "star": {
+      "full": {
+        "setup_ns": [
+          62527,
+          63048,
+          61305,
+          61165,
+          62317
+        ],
+        "updates_ns": [
+          2342168,
+          2334373,
+          2316350,
+          2321139,
+          2396169
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 127,
+          "reverse_entries": 0
+        },
+        "update_counts": {
+          "nodes": 8192,
+          "incoming": 8128
+        },
+        "storage_entries": 383,
+        "median_setup_ns": 62317,
+        "median_updates_ns": 2334373
+      },
+      "arithmetic": {
+        "setup_ns": [
+          74510,
+          77076,
+          72998,
+          72246,
+          80421
+        ],
+        "updates_ns": [
+          3351187,
+          3365113,
+          3412974,
+          3446698,
+          3424605
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 127,
+          "reverse_entries": 127
+        },
+        "update_counts": {
+          "scan_nodes": 8192,
+          "nodes": 8192,
+          "propagation_edges": 8128
+        },
+        "storage_entries": 510,
+        "median_setup_ns": 74510,
+        "median_updates_ns": 3412974,
+        "break_even_updates_vs_full": null
+      },
+      "delta": {
+        "setup_ns": [
+          76795,
+          83277,
+          73448,
+          75151,
+          78688
+        ],
+        "updates_ns": [
+          8133397,
+          8132346,
+          8322553,
+          9544814,
+          8075799
+        ],
+        "setup_counts": {
+          "nodes": 128,
+          "incoming": 127,
+          "reverse_entries": 127
+        },
+        "update_counts": {
+          "queue_insertions": 8192,
+          "nodes": 8192,
+          "incoming": 8128,
+          "propagation_edges": 8128
+        },
+        "storage_entries": 510,
+        "median_setup_ns": 76795,
+        "median_updates_ns": 8133397,
+        "break_even_updates_vs_full": null
+      }
+    }
+  },
+  "limits": "Python timings descriptive; full and affected BFS and additive DAG baselines only. Candidate is not integrated into URF. Logical entries exclude Python overhead and shared graph adjacency."
+}
