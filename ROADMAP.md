@@ -1,6 +1,6 @@
 # Research roadmap — fixed initial gates
 
-Report implementation and validation independently. Each gate has equal weight (1/12); count only after its acceptance criterion passes. Planning and inherited upstream results do not count as independently completed experiments. Current validated gates: 4/12 (X00–X03; see STATUS.md). Any change to denominator requires a documented decision; report old and new counts.
+Report implementation and validation independently. Each gate has equal weight (1/12); count only after its acceptance criterion passes. Planning and inherited upstream results do not count as independently completed experiments. Current validated gates: 5/12 (X00–X04; see STATUS.md). Any change to denominator requires a documented decision; report old and new counts.
 
 | Gate | Implementation / acceptance criterion |
 |---|---|
