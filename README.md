@@ -45,6 +45,7 @@ RESOLVE must select from explicit bounded alternatives; it is not an oracle. If 
 - [Historical upstream benchmark report](analysis/ASM002_REPORT.md)
 - [Agent operating instructions](AGENTS.md)
 - [Status and unresolved questions](STATUS.md)
+- [PCA: parametric computer architecture and active memory (conceptual research track)](research/pca/README.md)
 
 ## Reproduce the inherited baseline
 

@@ -1,0 +1,50 @@
+{
+  "schema": "pca-draft-0",
+  "status": "illustrative-not-validated",
+  "physical": {
+    "fabric": {
+      "topology": "mesh",
+      "dimensions": [
+        8,
+        8
+      ]
+    },
+    "compute": {
+      "scalar_cores": 4,
+      "vector_lanes": 32,
+      "relational_engines": 16,
+      "precision_bits": [
+        8,
+        16,
+        32,
+        64
+      ]
+    },
+    "memory": {
+      "payload_capacity_bytes": 268435456,
+      "banks": 16,
+      "active_engines_per_bank": 4
+    },
+    "power_budget_w": 15
+  },
+  "configurable": {
+    "logical_block_bytes": 4096,
+    "metadata_bytes_per_block": 32
+  },
+  "dynamic": {
+    "delta": true,
+    "quotient": true,
+    "refine": true,
+    "adaptive_granularity": true
+  },
+  "constraints": {
+    "accuracy": "exact",
+    "require_isolation": true
+  },
+  "limitations": [
+    "No physical feasibility model",
+    "No area, energy or timing evidence",
+    "Tile allocation and memory overhead not resolved",
+    "15 W is a hypothetical constraint, not measured power"
+  ]
+}
