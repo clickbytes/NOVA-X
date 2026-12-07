@@ -4,6 +4,7 @@ Manually maintained draft index; full boilerplate generation not yet installed.
 
 - [D-0001](decisions/D-0001.md) — Record PCA as a separate research track
 - [D-0002](decisions/D-0002.md) — Scope Architect 0.1 to P00 validation and P01 analytical sweep
+- [D-0003](decisions/D-0003.md) — Scope Architect 0.2 to the P02 microcode and event reference
 - [C-0001](claims/C-0001.md) — Granularity tradeoff
 - [C-0002](claims/C-0002.md) — Active memory advantage
 - [C-0003](claims/C-0003.md) — Adaptive granularity
@@ -28,3 +29,4 @@ Manually maintained draft index; full boilerplate generation not yet installed.
 - [S-0005](sources/S-0005.md) — gem5 overview
 - [S-0006](sources/S-0006.md) — Benchmarking a New Paradigm: Experimental Analysis and Characterization of a Real Processing-in-Memory System
 - [I-0001](iterations/I-0001.md) — Active-memory capacity and granularity sweep
+- [I-0002](iterations/I-0002.md) — Bounded microcode and event reference
