@@ -1,0 +1,88 @@
+{
+ "protocol": "X05b",
+ "correctness_cases": 14016,
+ "workloads": {
+  "local": {
+   "median_updates_ns": {
+    "affected": 1535330,
+    "delta": 2125644,
+    "bitset": 568243
+   },
+   "median_setup_ns": {
+    "affected": 334400,
+    "delta": 463839,
+    "bitset": 265469
+   },
+   "storage_entries": {
+    "affected": 1088,
+    "delta": 2176,
+    "bitset": 256
+   },
+   "affected_over_bitset": 2.702,
+   "delta_over_bitset": 3.741
+  },
+  "chain": {
+   "median_updates_ns": {
+    "affected": 9397867,
+    "delta": 17287994,
+    "bitset": 551008
+   },
+   "median_setup_ns": {
+    "affected": 2335951,
+    "delta": 3153549,
+    "bitset": 1683436
+   },
+   "storage_entries": {
+    "affected": 8256,
+    "delta": 16512,
+    "bitset": 256
+   },
+   "affected_over_bitset": 17.056,
+   "delta_over_bitset": 31.375
+  },
+  "cycle": {
+   "median_updates_ns": {
+    "affected": 217697557,
+    "delta": 295812314,
+    "bitset": 53355348
+   },
+   "median_setup_ns": {
+    "affected": 4697512,
+    "delta": 6957783,
+    "bitset": 3409174
+   },
+   "storage_entries": {
+    "affected": 16384,
+    "delta": 32768,
+    "bitset": 256
+   },
+   "affected_over_bitset": 4.08,
+   "delta_over_bitset": 5.544
+  },
+  "random_sparse": {
+   "median_updates_ns": {
+    "affected": 158660866,
+    "delta": 164603932,
+    "bitset": 609433
+   },
+   "median_setup_ns": {
+    "affected": 4663812,
+    "delta": 6177019,
+    "bitset": 2870815
+   },
+   "storage_entries": {
+    "affected": 13470,
+    "delta": 26940,
+    "bitset": 256
+   },
+   "affected_over_bitset": 260.342,
+   "delta_over_bitset": 270.094
+  }
+ },
+ "predictions": {
+  "P1_faster_than_delta_everywhere": true,
+  "P2_2x_over_affected": true,
+  "P3_storage_not_larger": true
+ },
+ "limits": "Python timing on a shared runner; 128 nodes; no C implementation; bitsets rely on CPython big-int speed; no Italiano/Roditty-Zwick/Henzinger-King algorithm implemented."
+}
