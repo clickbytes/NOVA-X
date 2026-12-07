@@ -1,0 +1,78 @@
+{
+ "protocol": "X02-H",
+ "correctness_cases": 9298,
+ "correctness_failures": 0,
+ "workloads": {
+  "S1_redundant_ring_4096": {
+   "states": 4096,
+   "classes": 2,
+   "same_partition": true,
+   "moore_rounds": 1,
+   "moore_ms": 2.35,
+   "hopcroft_ms": 2.35,
+   "hopcroft_over_moore": 1.0
+  },
+  "S2_unique_ring_4096": {
+   "states": 4096,
+   "classes": 4096,
+   "same_partition": true,
+   "moore_rounds": 1,
+   "moore_ms": 4.94,
+   "hopcroft_ms": 8.38,
+   "hopcroft_over_moore": 1.695
+  },
+  "S3_chain_2048": {
+   "states": 2048,
+   "classes": 2048,
+   "same_partition": true,
+   "moore_rounds": 2047,
+   "moore_ms": 1566.79,
+   "hopcroft_ms": 48.67,
+   "hopcroft_over_moore": 0.031
+  },
+  "S4_random_4096": {
+   "states": 4096,
+   "classes": 4096,
+   "same_partition": true,
+   "moore_rounds": 4,
+   "moore_ms": 11.82,
+   "hopcroft_ms": 31.24,
+   "hopcroft_over_moore": 2.642
+  }
+ },
+ "mutants": {
+  "M1_no_initial_observation_split": {
+   "cases": 9298,
+   "failures": 7134,
+   "detected": true
+  },
+  "M2_drop_last_symbol": {
+   "cases": 9298,
+   "failures": 2537,
+   "detected": true
+  },
+  "M3_new_part_not_queued_when_parent_queued": {
+   "cases": 9298,
+   "failures": 2,
+   "detected": true
+  },
+  "M4_smaller_not_queued": {
+   "cases": 9298,
+   "failures": 1121,
+   "detected": true
+  },
+  "M5_split_needs_two_rest": {
+   "cases": 9298,
+   "failures": 5239,
+   "detected": true
+  }
+ },
+ "predictions": {
+  "P1_equal_to_oracle_and_moore": true,
+  "P2_ring_setup_within_3x": true,
+  "P3_chain_moore_ge_1000_rounds_and_hopcroft_5x_faster": true,
+  "P4_random_ratio_0_2_to_5": true,
+  "P5_mutants_5_of_5": true
+ },
+ "limits": "Python timing on a shared runner; hand-written Hopcroft; M timing includes table build while H timing is partition only; setup only; no Paige-Tarjan."
+}
