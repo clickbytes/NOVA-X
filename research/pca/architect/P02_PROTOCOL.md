@@ -39,3 +39,9 @@ Hand scenarios pass in both executors, 0 divergences, determinism holds, 8/8 mut
 
 ## Limits (frozen)
 No timing, no concurrency (single scheduler), no WAIT/WAKE, no program mutation while running, no real memory sizes, no energy. Correctness of the specification itself is not proven; agreement of two executors by one author on finite cases shows consistency, not that the semantics are the right design.
+
+## Amendment 1 (2026-12-07, before any P02 run)
+Gap found while writing code: the protocol did not say what happens to an event for a block with no installed program. Rule fixed for both executors: the event is dropped and counted as dropped. Check order inside an operation, also fixed here: LINK_READ checks slot (E-LINK), then permission (E-PERM), then word range (E-RANGE); NOTIFY checks slot, then permission. A step is counted when an operation begins (the failing operation is counted; the operation that would exceed the budget is not). `processed` counts every popped event.
+
+## Amendment 2 (2026-12-07, before any P02 run)
+Load-error precedence when one operation has several simultaneous faults is unspecified; the campaign and hand scenarios only create single faults at load time, and runtime faults (word index, link, permission) are only produced during execution. A host helper `poke(block, word, value)` exists in both executors for test setup; it is not part of the microcode profile.

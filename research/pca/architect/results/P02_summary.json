@@ -1,0 +1,89 @@
+{
+ "protocol": "PCA-P02",
+ "profile": "pca-microcode-0.1",
+ "seed": 20261207,
+ "scenarios": {
+  "count": 31,
+  "reference_failed": [],
+  "oracle_failed": []
+ },
+ "campaign": {
+  "machines": 3000,
+  "steps": 32040,
+  "comparisons": 34599,
+  "divergences": 0,
+  "first_divergence": null,
+  "outcomes": {
+   "ABORT:E-BUDGET": 1996,
+   "ABORT:E-LINK": 2928,
+   "ABORT:E-NO-END": 283,
+   "ABORT:E-OVERFLOW": 7,
+   "ABORT:E-PERM": 1280,
+   "ABORT:E-RANGE": 1957,
+   "COMMIT": 7857,
+   "DROPPED": 12758,
+   "EMPTY": 2974
+  },
+  "abort_share_of_processed_events": 0.2908,
+  "abort_codes_seen": [
+   "E-BUDGET",
+   "E-LINK",
+   "E-NO-END",
+   "E-OVERFLOW",
+   "E-PERM",
+   "E-RANGE"
+  ]
+ },
+ "determinism": {
+  "machines": 1000,
+  "nondeterministic": 0
+ },
+ "mutants": {
+  "M1_no_staging_on_abort": {
+   "failed_scenarios": 1,
+   "divergences": 147,
+   "detected": true
+  },
+  "M2_perm_check_off": {
+   "failed_scenarios": 1,
+   "divergences": 54,
+   "detected": true
+  },
+  "M3_budget_off_by_one": {
+   "failed_scenarios": 3,
+   "divergences": 147,
+   "detected": true
+  },
+  "M4_overflow_unchecked": {
+   "failed_scenarios": 1,
+   "divergences": 1,
+   "detected": true
+  },
+  "M5_add_no_wrap": {
+   "failed_scenarios": 1,
+   "divergences": 0,
+   "detected": true
+  },
+  "M6_notify_ignores_flag": {
+   "failed_scenarios": 2,
+   "divergences": 8,
+   "detected": true
+  },
+  "M7_link_read_sees_staged": {
+   "failed_scenarios": 1,
+   "divergences": 0,
+   "detected": true
+  },
+  "M8_cancel_drops_all": {
+   "failed_scenarios": 1,
+   "divergences": 136,
+   "detected": true
+  }
+ },
+ "predictions": {
+  "P1_zero_divergences": true,
+  "P2_scenarios_pass_both": true,
+  "P3_mutants_8_of_8": true,
+  "P4_abort_share_20_to_70_percent": true
+ }
+}

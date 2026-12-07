@@ -29,7 +29,7 @@ python3 -m architect sweep --check                                   # recompute
 | `results/` | Raw rows (gzip CSV), summary JSON with command, grid hash, commit and platform, charts |
 | `tests/` | Independent oracle (no model imports), negative controls, full-grid acceptance |
 
-`simulator/`, `benchmarks/` and the microcode, fabric and compute models from the proposal are deferred to P02/P03; nothing in this directory is a simulator.
+`simulator/microcode.py` (P02) is a semantic reference with an independent oracle in `tests/oracle_p02.py`; there is still no timing, fabric or compute model (P03) and nothing here estimates time, energy or area. Run `python3 -m architect p02 --check` ([protocol](P02_PROTOCOL.md), [report](P02_REPORT.md)).
 
 ## Manifest in one paragraph
 

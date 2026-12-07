@@ -51,6 +51,9 @@ jobs:
       - run: python3 -m architect sweep --check | tee ../../pca-p01-check.json
         working-directory: research/pca
         shell: bash
+      - run: python3 -m architect p02 --check | tee ../../pca-p02-check.json
+        working-directory: research/pca
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-evidence
@@ -67,6 +70,7 @@ jobs:
             x10-result.json
             x10-mutants.txt
             pca-p01-check.json
+            pca-p02-check.json
             native/build/*.json
   rtl:
     runs-on: ubuntu-26.04
