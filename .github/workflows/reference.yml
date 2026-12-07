@@ -57,6 +57,9 @@ jobs:
       - run: python3 -m architect p03 --check | tee ../../pca-p03-check.json
         working-directory: research/pca
         shell: bash
+      - run: python3 -m architect p04 --check | tee ../../pca-p04-check.json
+        working-directory: research/pca
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-evidence
@@ -75,6 +78,7 @@ jobs:
             pca-p01-check.json
             pca-p02-check.json
             pca-p03-check.json
+            pca-p04-check.json
             native/build/*.json
   rtl:
     runs-on: ubuntu-26.04
