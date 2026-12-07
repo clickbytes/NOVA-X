@@ -1,0 +1,53 @@
+name: Cross-platform reproduction (deterministic parts)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  repro:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.7'
+      - run: python --version && uname -a
+      - name: PCA unit tests and byte-for-byte committed results (P01-P04)
+        working-directory: research/pca
+        run: |
+          python -m architect test
+          python -m architect sweep --check
+          python -m architect p02 --check
+          python -m architect p03 --check
+          python -m architect p04 --check
+      - name: Core experiment acceptance blocks (timing fields not compared)
+        run: |
+          python experiments/x02_quotient.py > x02.json
+          python experiments/x05b_bitset.py > x05b.json
+          python experiments/x02_h.py > x02h.json
+          python -m pip install numpy
+          python experiments/x06_rb.py > x06rb.json
+          python - <<'PY'
+          import json
+          for f in ("x05b.json", "x02h.json", "x06rb.json"):
+              d = json.load(open(f)); p = d.get("predictions", {})
+              print(f, p)
+          d = json.load(open("x02h.json")); assert d["correctness_failures"] == 0 and all(v["detected"] for v in d["mutants"].values())
+          d = json.load(open("x06rb.json")); assert d["predictions"]["P2_rb_bound_never_violated"] and d["predictions"]["P3_refine_bound_never_violated"]
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-platform-${{ matrix.os }}
+          path: |
+            x02.json
+            x05b.json
+            x02h.json
+            x06rb.json
