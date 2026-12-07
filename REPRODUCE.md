@@ -31,5 +31,8 @@ Timings (wall clock) differ between machines; deterministic counts, cycle totals
 ## Cross-platform observations (not independent replication)
 Local Windows (Python 3.14, WSL Ubuntu 24.04 for RTL) and the Linux CI gave identical deterministic counts for X08 (1,182,755 comparisons), X09 cycle totals, X10 pass/fail and mutant detection, X11 areas and delays, and byte-identical PCA P01/P02 results. Wall-clock ratios differed (X07 worst heat regret 2.28 locally versus 1.36 in CI; X02-opt P1 ratio clause flipped), so timing conclusions below about 10% should be read as noise. Both environments were run by the same operator.
 
+## Second-platform runs in CI (not independent replication)
+Workflow `.github/workflows/cross-platform.yml` runs, on `windows-latest` and `macos-latest` with Python 3.14.7, the PCA unit tests and the byte-for-byte `--check` of P01-P04 results, plus the X02-H, X05b, X06-RB and X02 acceptance blocks (timing fields not compared). Both runners passed on 2026-12-07 (PR #25). The RTL and native-C parts are not covered on these platforms. The operator is the same, so this shows platform portability of the deterministic results, not independent replication.
+
 ## Independent replication
 No independent replication exists. A request to an external party was not sent; the author can use this file and the raw JSON in `experiments/results/` and the `nova-x-evidence` and `nova-x-rtl-evidence` CI artifacts.
