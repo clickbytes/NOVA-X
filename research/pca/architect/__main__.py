@@ -3,6 +3,7 @@
   validate FILE...   validate manifests; exit 1 if any is rejected
   sweep [--check]    run P01 and write results/ (or compare with committed results)
   test               run the independent oracle and acceptance tests
+  p04 [--check]      run the P04 selector study (results/P04_summary.json; negative predictions do not fail the check)
   p03 [--check]      run the P03 charged-cost model (results/P03_summary.json)
   p02 [--check]      run the P02 microcode acceptance (writes results/P02_summary.json, or compares with it)
 """
@@ -101,14 +102,31 @@ def cmd_p03(check):
     return 0 if all(summary["predictions"].values()) else 1
 
 
+def cmd_p04(check):
+    from . import p04_campaign
+    summary = p04_campaign.run_all()
+    path = os.path.join(sweep.RESULTS, "P04_summary.json")
+    text = json.dumps(summary, indent=1) + chr(10)
+    if check:
+        with open(path, encoding="utf-8") as f:
+            same = f.read() == text
+        print(json.dumps({"matches_committed": same, "predictions": summary["predictions"]}, indent=1))
+        return 0 if same else 1
+    _write(path, text)
+    print(json.dumps(summary["predictions"], indent=1))
+    return 0
+
+
 def main(argv):
-    if not argv or argv[0] not in ("validate", "sweep", "test", "p02", "p03"):
+    if not argv or argv[0] not in ("validate", "sweep", "test", "p02", "p03", "p04"):
         print(__doc__)
         return 2
     if argv[0] == "validate":
         return cmd_validate(argv[1:])
     if argv[0] == "sweep":
         return cmd_sweep("--check" in argv[1:])
+    if argv[0] == "p04":
+        return cmd_p04("--check" in argv[1:])
     if argv[0] == "p03":
         return cmd_p03("--check" in argv[1:])
     if argv[0] == "p02":
