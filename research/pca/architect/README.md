@@ -34,3 +34,5 @@ python3 -m architect sweep --check                                   # recompute
 ## Manifest in one paragraph
 
 A `pca-architect-0.1` manifest has `physical` (P), `configurable` (C) and `dynamic` (D) sections and optional runtime `requests`. Integer quantities carry the unit in the key (`capacity_bytes`, `link_width_bits`). A runtime request can never change a physical parameter (E-IMMUTABLE): extra lanes, engines, banks or capacity cannot be created by a parameter change. Boot-time parameters are fixed (E-BOOT-ONLY), except the logical block size when adaptive granularity was provisioned at boot; such a change must happen at an epoch boundary and fit old plus new descriptor tables in the reservation, and its metadata cost is reported while payload movement is reported as unmodeled, never free. See the protocol for all rejection codes.
+
+P03: `model/trace.py` is a charged-cost toy trace model with an independent oracle in `tests/oracle_p03.py`; run `python3 -m architect p03 --check` ([protocol](P03_PROTOCOL.md), [report](P03_REPORT.md)). Costs are declared parameters, not measurements.
