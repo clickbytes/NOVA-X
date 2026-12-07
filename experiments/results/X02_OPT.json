@@ -1,0 +1,86 @@
+{
+ "protocol": "X02-opt",
+ "correctness_cases": 1137990,
+ "invalid_rejected": 7,
+ "workloads": {
+  "W1_x02_queries": {
+   "median_ns": {
+    "setup_q1": 9796771,
+    "setup_q2": 1316456,
+    "d0": 1259681,
+    "d1": 2045726,
+    "q1": 2522616,
+    "q2": 2021650,
+    "q3": 1763691
+   },
+   "minimal_classes": 2,
+   "cache_hits_last_rep": 3840,
+   "ratios_over_d1": {
+    "d0": 0.616,
+    "q1": 1.233,
+    "q2": 0.988,
+    "q3": 0.862
+   },
+   "break_even_queries_vs_d1": {
+    "q1": null,
+    "q2": 223966,
+    "q3": 19119
+   }
+  },
+  "W2_random_queries": {
+   "median_ns": {
+    "setup_q1": 9707917,
+    "setup_q2": 1308675,
+    "d0": 1260753,
+    "d1": 2031755,
+    "q1": 2482866,
+    "q2": 1967588,
+    "q3": 1840337
+   },
+   "minimal_classes": 2,
+   "cache_hits_last_rep": 3584,
+   "ratios_over_d1": {
+    "d0": 0.621,
+    "q1": 1.222,
+    "q2": 0.968,
+    "q3": 0.906
+   },
+   "break_even_queries_vs_d1": {
+    "q1": null,
+    "q2": 83538,
+    "q3": 28004
+   }
+  },
+  "W3_unique_ring_control": {
+   "median_ns": {
+    "setup_q1": 20991641,
+    "setup_q2": 2684721,
+    "d0": 1209224,
+    "d1": 2020108,
+    "q1": 2781196,
+    "q2": 2026007,
+    "q3": 2701316
+   },
+   "minimal_classes": 4096,
+   "cache_hits_last_rep": 0,
+   "ratios_over_d1": {
+    "d0": 0.599,
+    "q1": 1.377,
+    "q2": 1.003,
+    "q3": 1.337
+   },
+   "break_even_queries_vs_d1": {
+    "q1": null,
+    "q2": null,
+    "q3": null
+   }
+  }
+ },
+ "predictions": {
+  "P1_q2_not_slower_than_d1_on_W1_W2": true,
+  "P2_q3_ge_3x_faster_on_W1": false,
+  "P3_no_gain_over_10pct_on_W3": true,
+  "P4_q1_slower_than_d1_on_W1": true
+ },
+ "limits": "Python timing on a shared runner; one machine family; Moore refinement unoptimised; Q3 gain reflects workload redundancy."
+}
