@@ -7,6 +7,7 @@ Manually maintained draft index; full boilerplate generation not yet installed.
 - [D-0003](decisions/D-0003.md) — Scope Architect 0.2 to the P02 microcode and event reference
 - [D-0004](decisions/D-0004.md) — Scope Architect 0.3 to the P03 charged-cost trace model
 - [D-0005](decisions/D-0005.md) — Scope Architect 0.4 to the P04 calibrated selector
+- [D-0006](decisions/D-0006.md) — Scope Architect 0.5 to a single-block RTL executor subset (P05)
 - [C-0001](claims/C-0001.md) — Granularity tradeoff
 - [C-0002](claims/C-0002.md) — Active memory advantage
 - [C-0003](claims/C-0003.md) — Adaptive granularity
@@ -34,3 +35,4 @@ Manually maintained draft index; full boilerplate generation not yet installed.
 - [I-0002](iterations/I-0002.md) — Bounded microcode and event reference
 - [I-0003](iterations/I-0003.md) — Charged-cost trace model and selection regret
 - [I-0004](iterations/I-0004.md) — Calibrated combined selector
+- [I-0005](iterations/I-0005.md) — Single-block microcode executor in RTL

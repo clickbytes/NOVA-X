@@ -7,3 +7,5 @@ native/build/
 rtl/build/
 rtl/rel_core_prove/
 rtl/rel_core_cover/
+research/pca/bank/build/
+build/
