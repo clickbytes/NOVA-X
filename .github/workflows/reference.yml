@@ -26,6 +26,8 @@ jobs:
         shell: bash
       - run: python3 experiments/x02_h.py | tee x02-h.json
         shell: bash
+      - run: python3 -m pip install numpy && python3 experiments/x06_rb.py | tee x06-rb.json
+        shell: bash
       - run: python3 experiments/x02_opt.py | tee x02opt-result.json
         shell: bash
       - run: python3 experiments/x03_mechanics.py | tee x03-result.json
@@ -69,6 +71,7 @@ jobs:
             x02-result.json
             x02opt-result.json
             x02-h.json
+            x06-rb.json
             x03-result.json
             x04-result.json
             x05-result.json
