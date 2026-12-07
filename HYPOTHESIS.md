@@ -26,3 +26,7 @@ REL-REFINE: error-controlled adaptive representation.
 URF: typed logical execution descriptors spanning dense, sparse, implicit and dynamic domains.
 RESOLVE: cost-aware selection among verified candidates.
 REL-RTL: strict structural reference, then an experimental hybrid only after useful workloads are identified.
+
+## Status after gates X00-X11 (2026-12-07, appended; the text above is unchanged)
+
+H1 holds for the finite pilot; H2 is not met (6/24); H3 is not met for the Python reference interpreter; H4 is not met and energy is untested; H5 is supported only against a small non-pipelined core on one loop shape. Evidence levels and negative results: [experiments/PROGRAMME_REPORT.md](experiments/PROGRAMME_REPORT.md). Hypothesis text and the 12-gate denominator are unchanged; no new claim of novelty or priority.

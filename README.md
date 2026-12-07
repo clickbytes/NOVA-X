@@ -55,7 +55,7 @@ On Linux x86-64 or WSL2, with a C17 compiler and make:
 ```sh
 make -C native check
 make -C native sanitize
-python3 research/rel-processor/cost_model.py --test
+python3 research/rel-processor/cost_model.py --test   # on Windows use `python`; full command list and pins: REPRODUCE.md
 python3 research/rel-processor/cost_model.py
 ```
 
