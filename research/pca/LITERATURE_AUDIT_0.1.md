@@ -1,0 +1,15 @@
+# Literature audit 0.1 (partial): comparators for NOVA-X and PCA
+
+Date: 2026-12-07. Serves PCA:T-0004 and the plan items "literature P3.1-3.3". **Reading level: search-result excerpts and abstract-level descriptions only (web search, 2026-12-07). No full text was read.** Nothing here supports a novelty or priority claim; AGENTS.md forbids one without a full-text audit. Statements are what the excerpts say, not verified.
+
+| Area | Sources found (not read in full) | Relevance to this repository | What the excerpt says |
+|---|---|---|---|
+| Processing in memory | Mutlu, Ghose, Gomez-Luna, Ausavarungnirun, "A Modern Primer on Processing in Memory" (arXiv 2012.03112, v5 2025); "Processing Data Where It Makes Sense" (arXiv 1903.03988); Ghose et al., IBM J. R&D 2019 (arXiv 1907.12947) | PCA premise (active memory); separates processing-using-memory from processing-near-memory; motivation is data-movement energy and latency | Prior art exists for the whole PCA premise; PCA P01-P05 test only toy models and add no evidence about these systems |
+| CGRA / spatial dataflow | Podobas, Sano, Matsuoka, CGRA survey (arXiv 2004.04509); Li, Wijerathne, Mitra, NUS CGRA chapter; Eindhoven classification; Dresden energy survey | Word-level PE arrays with space-time operation mapping are the closest analogue of URF/GRE-style fixed engines | Mapping operations in space and time is the central CGRA problem; X09 compares only against a small CPU, not a CGRA |
+| Algorithm selection / autotuning | Rice 1976 model as summarised by Kotthoff (arXiv 1210.7959); OpenTuner (MIT CSAIL TR 2013-026); PetaBricks (Ansel thesis); ATLAS and FFTW as classic empirical tuners | RESOLVE (X07) and PCA selectors (P01, P03, P04) | Selection from problem features with a learned or searched mapping is established; X07 and P04 results are consistent with the known dependence on training coverage but this was not checked against these papers |
+| Incremental / dynamic computation | Budiu, McSherry, Ryzhyk, Tannen, DBSP (PVLDB 16(7) 2023, arXiv 2203.16684); Differential Dataflow and DDlog; Ammar et al., differential computation on dynamic graphs (PVLDB 15) | REL-DELTA (X05, X05b) and incremental closure | DBSP derives incremental transitive closure from a Datalog program; REL-DELTA is a hand-written special case and was dominated by a bitset baseline (X05b). A preprint on convergence detection is said to report an issue with DBSP incremental closure; unverified single source, not relied on |
+| Partition refinement, bisimulation, goal-oriented adaptation, model reduction | Not searched in this pass | REL-QUOTIENT (X02), REL-REFINE (X06) | Unaudited; stays open |
+| OS/security comparators for ownership and budgets | Not searched in this pass | P02 ownership and budgets | Unaudited; stays open |
+
+## Consequences for claims
+No claim in this repository is stronger after this audit. The audit confirms that each mechanism has established neighbours, so every NOVA-X and PCA statement remains "toy-scale, locally measured" and none is a novelty claim. T-0004 is partly done (four areas at excerpt level); full-text reading and the two unsearched areas remain.

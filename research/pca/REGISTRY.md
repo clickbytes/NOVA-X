@@ -8,6 +8,7 @@ Manually maintained draft index; full boilerplate generation not yet installed.
 - [D-0004](decisions/D-0004.md) — Scope Architect 0.3 to the P03 charged-cost trace model
 - [D-0005](decisions/D-0005.md) — Scope Architect 0.4 to the P04 calibrated selector
 - [D-0006](decisions/D-0006.md) — Scope Architect 0.5 to a single-block RTL executor subset (P05)
+- [D-0007](decisions/D-0007.md) — Pause the PCA track after P05 pending a memory-technology decision (proposed)
 - [C-0001](claims/C-0001.md) — Granularity tradeoff
 - [C-0002](claims/C-0002.md) — Active memory advantage
 - [C-0003](claims/C-0003.md) — Adaptive granularity
