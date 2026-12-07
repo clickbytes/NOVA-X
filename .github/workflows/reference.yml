@@ -120,6 +120,8 @@ jobs:
         shell: bash
       - run: python3 experiments/x11_estimate.py sky130hd_tt.lib rtl/build/x11 experiments/results/X09_bench.json experiments/results/X10_harvard.json | tee x11-result.json
         shell: bash
+      - run: bash research/pca/bank/run_p05.sh build/p05 && diff build/p05/P05_diff.json research/pca/bank/results/P05_diff.json && diff build/p05/P05_mutants.txt research/pca/bank/results/P05_mutants.txt && diff build/p05/P05_synth_stat.txt research/pca/bank/results/P05_synth_stat.txt
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: nova-x-rtl-evidence

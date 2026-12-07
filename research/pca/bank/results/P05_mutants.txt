@@ -1,0 +1,9 @@
+M1_budget_ge DETECTED
+M2_commit_drops_writes DETECTED
+M3_read_range_off_by_one DETECTED
+M4_wrote_not_set DETECTED
+M5_add_is_sub DETECTED
+M6_cmp_ge DETECTED
+M7_budget_abort_keeps_work DETECTED
+M8_payload_ignored DETECTED
+mutants detected: 8/8
