@@ -48,6 +48,18 @@ RESOLVE must select from explicit bounded alternatives; it is not an oracle. If 
 - [PCA: parametric computer architecture and active memory (conceptual research track)](research/pca/README.md)
 - [PCA Architect 0.1: machine manifest validator and analytical memory sweep](research/pca/architect/README.md)
 
+<!-- related:start · generated from the relations registry of clickbytes/clickbytes; do not edit -->
+## Related projects
+
+Projects of the same lab that this one continues, uses or is used by. The list is generated from [`relations.toml`](https://github.com/clickbytes/clickbytes/blob/main/relations.toml); the terms are in the [glossary](https://github.com/clickbytes/clickbytes/blob/main/GLOSSARY.md).
+
+| Project | Relation | What it means here |
+|---|---|---|
+| [MATTER](https://github.com/clickbytes/MATTER) | sibling of | A division of responsibility: MATTER holds contextual physical representations, NOVA-X the cheaper execution. |
+| [REL (NOVA)](https://github.com/clickbytes/NOVA) | continues | The independent experimental continuation of NOVA; NOVA keeps the stable semantics. |
+
+<!-- related:end -->
+
 ## Reproduce the inherited baseline
 
 On Linux x86-64 or WSL2, with a C17 compiler and make:
