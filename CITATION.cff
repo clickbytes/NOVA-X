@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "NOVA-X"
+message: "This is an unpublished research programme that has not been peer reviewed. Cite the version you read, by tag."
+type: software
+abstract: >-
+  Tests whether one bounded execution contract can discover, select, verify and
+  maintain cheaper representations of problems across computational domains,
+  with the evidence for each gate held in the repository and reproducible by the
+  commands in REPRODUCE.md.
+authors:
+  - name: "clickbytes"
+repository-code: "https://github.com/clickbytes/NOVA-X"
+license: CC0-1.0
